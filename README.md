@@ -27,4 +27,3 @@ The site is plain HTML, CSS and JavaScript with no build step. It is published w
 
 After changing `css/style.css`, `js/charts.js` or `data/survey.js`, raise the `?v=` number on their links at the top and bottom of `index.html`, so browsers load the new version instead of a cached one.
 
-Review mode: open `index.html?review` to outline the blocks a teammate still has to check.

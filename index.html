@@ -6,7 +6,6 @@
   <title>What Is Safe Enough? Autonomous Vehicles and the Icarus Dilemma</title>
   <meta name="description" content="Group CS2, AI and Society: three driverless-car crashes, how the US and Europe regulate them, who pays, and what 16 secondary school students in Porto think.">
   <link rel="stylesheet" href="css/style.css?v=3">
-  <script>if (/[?&]review\b/.test(location.search)) document.documentElement.classList.add("review");</script>
 </head>
 <body>
 
@@ -14,8 +13,6 @@
   THIS BLOG POST IS THE FINAL REPORT. Structure: project guidelines Section B (case study) + Section C
   (practical activity and reflection). Final link on Moodle by 20 Dec 2026.
 
-  REVIEW MODE: open index.html?review to outline, in blue, the parts each teammate should still check
-  (<div class="written" data-author="...">). Readers without ?review see normal text.
 -->
 
 <header class="hero">
@@ -143,11 +140,10 @@
 
       <h3>Safeguards</h3>
       <ul>
-        <li><strong>Operational design domain:</strong> the car only drives where and when it was validated (Waymo, for example, does not carry passengers on all motorways).</li>
-        <li><strong>Human backup:</strong> safety drivers during testing, remote operators who can give guidance but do not steer in real time.</li>
-        <li><strong>Data recorders:</strong> Portugal's test regime requires a "black box" that records 10 times per second.</li>
-        <li><strong>Over-the-air updates:</strong> a fix can reach the whole fleet at once ("collective fleet learning"), but so can a new bug.</li>
-        <li><strong>EU AI Act requirements for high-risk AI</strong>, which reach vehicles through type-approval: continuous risk management (Art. 9), data quality (Art. 10), automatic logging (Art. 12), transparency about limits (Art. 13), human oversight designed against automation bias (Art. 14), and accuracy and robustness in adverse conditions (Art. 15).</li>
+        <li><strong>Operational design domain:</strong> the car only drives where and when it was validated.</li>
+        <li><strong>Human backup and data recorders:</strong> safety drivers during testing, remote operators who can advise but do not steer, and a "black box" that records what the car saw and did.</li>
+        <li><strong>Over-the-air updates:</strong> a fix can reach the whole fleet at once, but so can a new bug.</li>
+        <li><strong>EU AI Act requirements for high-risk AI</strong>: risk management, data quality, automatic logging, transparency about limits, human oversight designed against automation bias, and robustness in adverse conditions (Arts. 9–15).</li>
       </ul>
 
       <h3>How do you measure safety?</h3>
@@ -283,12 +279,10 @@
       <h3>Even a safe car has to choose</h3>
       <p>Everything so far is about cars that fail. But imagine the technology works: it sees every pedestrian and brakes in time. In the rare crash it cannot avoid, it will still do <em>something</em>, and that something was decided months earlier by the people who wrote its rules. So the question "who decides?" does not end with regulators: it reaches inside the car's code. This is where the ethical debate about autonomous vehicles usually starts, and we looked at it from two sides.</p>
       <p><strong>Asking the world.</strong> The Moral Machine experiment collected 40 million decisions from 233 countries and territories on who a car should spare in an unavoidable crash, and found clear differences between cultural regions (<a href="https://doi.org/10.1038/s41586-018-0637-6">Awad et al., 2018</a>). Germany's Ethics Commission on Automated Driving (2017) set a limit that no survey can override: a car may never rank people by personal features such as age or gender.</p>
-      <p><strong>Inside a company: the Foote Motor case.</strong> Surveys show what people want, but not how a company turns that into a rule, or what happens when the rule is tested. To see that process, we used a fictional teaching case from Princeton University's AI ethics series, built on real debates (<a href="https://aiethics.princeton.edu/case-studies/">Princeton Dialogues on AI and Ethics, Case Study 7</a>). Foote Motor, an old American carmaker fighting to survive, creates an autonomous vehicle division led by Philomena Foote, who has degrees in engineering, computer science and philosophy. She has two goals at once: save the company, and save lives.</p>
-      <p><strong>Who writes the rulebook?</strong> Philomena brings the whole team into the decision: engineers, designers, product managers and lawyers. Lawyers want the car to follow the written law and leave liability to be settled later while engineers want "good driving" written mathematically. A human driver decides in fractions of a second but an autonomous car's decision is made months earlier, by a committee.</p>
-      <p><strong>The beach.</strong> Philomena tests her team with a thought experiment. Person A can save one stranded beachgoer or five others, not both. Person B can save five, but only by running over one bystander. Philomena says A may save the five but B may not: <em>doing</em> harm is different from <em>allowing</em> it. The utilitarians on the team say both cases are the same, save the most lives, and some want to weigh the "quality" of each life. The deontologists say lives cannot be compared and a car should never be designed to kill. The product manager asks whether thought experiments are the right tool at all.</p>
-      <p><strong>Asking the public.</strong> With no consensus, the team uses polls and focus groups ("folk intuition"). The final rules weigh the probability of harm, its severity and the number of people involved, and <strong>put passengers first</strong>. In practice, the car behaves like the average local driver would.</p>
-      <p><strong>The crash.</strong> The cars obey the law better and crash less than humans. Then a child runs into the street after a ball in front of a car at 45 mph. Keep going, and the child very likely dies or swerve into the median, and the passengers are at risk. With similar risks and passengers first, the car keeps going. Foote reports it and takes full responsibility. Two investigations find no defect. <em>It worked as designed.</em></p>
-      <p><strong>Three objections</strong> follow: if it worked as designed, it was designed to hit a child, so the public demands transparency and a voice in the design, fearful drivers panic around the cars while overconfident ones take more risks, and unions warn about drivers' jobs, so Foote considers retraining, scholarships, a transition fund and even a universal basic income. Finally, Foote lets the public vote on dilemmas through a university platform, and finds broad differences between nations: each community would need a different car.</p>
+      <p><strong>Inside a company: the Foote Motor case.</strong> Surveys show what people want, but not how a company turns that into a rule, or what happens when the rule is tested. To see that process, we used a fictional teaching case from Princeton University's AI ethics series, built on real debates (<a href="https://aiethics.princeton.edu/case-studies/">Princeton Dialogues on AI and Ethics, Case Study 7</a>). Foote Motor, an old American carmaker fighting to survive, creates an autonomous vehicle division led by Philomena Foote, trained in engineering, computer science and philosophy, with two goals at once: save the company, and save lives.</p>
+      <p><strong>Who writes the rulebook?</strong> A human driver decides in a fraction of a second; an autonomous car's decision is made months earlier, by a committee of engineers, designers, product managers and lawyers. Philomena tests her team with a thought experiment. Person A can save one stranded beachgoer or five others, not both. Person B can save five, but only by running over one bystander. She argues that A may save the five but B may not: <em>doing</em> harm is different from <em>allowing</em> it. The utilitarians on the team see both cases as the same (save the most lives); the deontologists say lives cannot be traded and a car should never be designed to kill.</p>
+      <p><strong>The rule and the crash.</strong> With no consensus, the team turns to polls and focus groups ("folk intuition"). The final rules weigh the probability and severity of harm and the number of people involved, and <strong>put passengers first</strong>. The cars obey the law better and crash less than humans. Then a child runs after a ball in front of a car at 45 mph: keep going, and the child very likely dies; swerve into the median, and the passengers are at risk. With similar risks and passengers first, the car keeps going. Two investigations find no defect. <em>It worked as designed.</em></p>
+      <p><strong>The reaction.</strong> If it worked as designed, it was designed to hit a child, so the public demands transparency and a voice in the design. Unions warn about drivers' jobs, and Foote considers retraining and a transition fund. Finally, Foote lets the public vote on dilemmas through a university platform, and finds broad differences between nations: each community would want a different car.</p>
       <p><strong>Why it matters for us.</strong> The fiction mirrors the real cases. "It worked as designed" is almost what the NTSB said about Tesla. The passengers-first rule shows the risk falling on someone who did not choose it. The public vote echoes the Moral Machine experiment. But the case also has a limit: our three real crashes were failures of perception and oversight, not trolley-problem choices. The dilemma that matters most in practice is not who the car should hit, but how good it must be before it drives among us.</p>
     </div>
   </section>
@@ -297,7 +291,7 @@
   <section id="activity">
     <h2>Practical activity: in someone else's shoes</h2>
 
-    <div class="written" data-author="Pedro, from the session files · Eduarda Neves + Simão Gomes to review">
+    <div>
       <h3>Why we went to a school</h3>
       <p>Our case study led to one conclusion: what keeps driverless cars off Portuguese roads is not only the technology. The same cars already carry paying passengers in US cities. Here, the barrier is a set of decisions society has not yet taken: how safe is safe enough, who approves a car, and who pays when it fails. The new testing law shows that these decisions are being taken now. And, as Stilgoe argues and as both the Moral Machine and the Foote case suggest, they should not be left to companies and regulators alone, because they depend on what the public understands and accepts.</p>
       <p>That made raising awareness the purpose of our activity, not an add-on. We chose secondary school students because they are the generation that will meet these cars as passengers, pedestrians, cyclists, future drivers and voters, and because at their age most opinions about AI come from headlines rather than from how it works. Two questions shaped the session and its before-and-after questionnaire: does understanding how these cars work and fail change what students think of them, and does seeing the problem through someone else's eyes change it further?</p>
@@ -351,30 +345,35 @@
     </div>
     <div class="stats" id="stats"></div>
 
-    <div class="written" data-author="Pedro, from the survey · Simão Gomes to review">
+    <div>
       <p><strong>Walking into the room.</strong> 15 of the 16 students had already heard of autonomous vehicles, and most were sceptical: 8 of the 14 with complete answers thought these cars are less safe than a human driver. The risk they named most was system failure: "system failures", "a failure of some sensor", "programming errors" (translated from Portuguese). One student also named unemployment.</p>
+    </div>
+    <div>
+      <p><strong>The session made students more careful, not more enthusiastic.</strong> Before, 5 of the 14 said they would probably use an autonomous vehicle; after, 3 did. Four of the five students who changed this answer moved towards "less likely". On safety, "less safe" stayed the most common answer (8 of 14), but 9 of the 14 changed their answer, in both directions, and "safer" rose from 1 to 3. The cases seem to have unsettled opinions rather than pushed them one way.</p>
     </div>
     <div class="chart" data-chart="prepost" data-question="ride"></div>
     <div class="chart" data-chart="prepost" data-question="safety"></div>
-    <div class="chart" data-chart="prepost" data-question="allowed"></div>
-    <div class="chart" data-chart="prepost" data-question="liable"></div>
-    <div class="chart" data-chart="single" data-question="changed"></div>
-    <div class="chart" data-chart="single" data-question="case"></div>
-    <p class="muted"> Answers were given in Portuguese and are translated in the charts.</p>
-
-    <div class="written" data-author="Pedro, from the survey · Simão Gomes to review">
-      <p><strong>The session made students more careful, not more enthusiastic.</strong> Before, 5 of the 14 said they would probably use an autonomous vehicle; after, 3 did. Four of the five students who changed this answer moved towards "less likely". On safety, "less safe" stayed the most common answer (8 of 14), but 9 of the 14 changed their answer, in both directions, and "safer" rose from 1 to 3. The cases seem to have unsettled opinions rather than pushed them one way.</p>
+    <div>
       <p><strong>Regulate first.</strong> Before the session, 13 of 14 said these cars should be allowed only after strict certification and clear rules on responsibility. Nobody chose a plain "yes". That stayed the clear majority at the end (11 of 14), while two students moved to "No" or "Don't know".</p>
+    </div>
+    <div class="chart" data-chart="prepost" data-question="allowed"></div>
+    <div>
       <p><strong>Responsibility spread out.</strong> The manufacturer or operator stayed the most common answer (8 before, 9 after). But more students named the passenger after the session (from 1 to 4), even though the cases showed how hard it is for a person to supervise automation. We come back to this below.</p>
+    </div>
+    <div class="chart" data-chart="prepost" data-question="liable"></div>
+    <div>
       <p><strong>Rita was the case that stayed with them.</strong> 8 of the 15 students who answered named her as what made them think most, usually because of inclusion: "with an autonomous car she would be more included in society". 12 of 15 said they changed their opinion at least a little.</p>
     </div>
+    <div class="chart" data-chart="single" data-question="case"></div>
+    <div class="chart" data-chart="single" data-question="changed"></div>
+    <p class="muted">Answers were given in Portuguese and are translated in the charts.</p>
 
     <h4>In their own words</h4>
     <p class="muted">Free-text answers, translated from Portuguese by us, keeping the students' wording as close as possible. Before the session we asked what risks they saw; at the end, to complete the sentence "For me, an autonomous vehicle is…". Answers that repeated another one are left out.</p>
     <div class="quotes" id="quotes"></div>
 
     <h4>What came up in the role-play</h4>
-    <div class="written" data-author="Pedro, from the session notes · Eduarda Neves to review">
+    <div>
       <div class="table-wrap">
         <table>
           <thead><tr><th scope="col">Character</th><th scope="col">The group's decision</th><th scope="col">Their proposal</th><th scope="col">The question that stuck</th></tr></thead>
@@ -393,7 +392,7 @@
       </ul>
     </div>
 
-    <div class="written" data-author="Pedro, from the final slides · Simão Gomes to review">
+    <div>
       <h3>A game for the class: can you brake in time?</h3>
       <p>One survey result worried us: more students blamed the passenger after the session than before. For our presentation to the course we wanted to show why that is unfair, so we turned one of our original activity ideas into a short reaction-time game: the audience scans a code and tests how fast they can brake. The point is not reflexes. An alert human driver needs about 1.5 seconds to see a hazard and start braking (<a href="https://doi.org/10.1207/STHF0203_1">Green, 2000</a>). Uber's system had seen Elaine Herzberg 5.6 seconds before impact, far more warning than any human gets, and still did not brake. A car that drives itself most of the time but expects a bored human to take over at the last second may be the weakest link of all.</p>
     </div>
@@ -402,7 +401,7 @@
   <!-- ===================================================================== -->
   <section id="learned">
     <h2>What we learned</h2>
-    <div class="written" data-author="Pedro · whole group to agree">
+    <div>
       <p><strong>How the activity changed the students' view of AI.</strong> The students did not arrive naive: almost all had heard of autonomous vehicles and most already distrusted them. What changed was the <em>kind</em> of opinion. Before, the risk was abstract ("system failures"); after, it had faces: a blind woman, a taxi driver, a cyclist. Students left more cautious about using these cars themselves, but more open to their value for others. One summed it up: "there is no right side or wrong side in this issue". Another: AI "should always be used with human supervision".</p>
       <p><strong>The values at stake.</strong> Each character carried one: freedom and inclusion (Rita), work and a fair transition (Sr. Manuel), control and accountability (Agente Sousa), and tolerance of error (Carla). Carla's group showed the double standard we discuss in the conclusion: they preferred a tired human to a machine, accepting a known risk over an unfamiliar one.</p>
       <p><strong>An assumption that surprised us.</strong> More students blamed the passenger at the end of the session than at the start, after seeing two cases in which a human was expected to supervise the machine. This is the moral crumple zone in action: when the system fails, the person in the car looks responsible, even when the design made the failure likely. It tells us that explaining crashes is not enough; the responsibility of designers and regulators has to be taught explicitly.</p>
@@ -420,7 +419,7 @@
   <!-- ===================================================================== -->
   <section id="conclusion">
     <h2>What is safe enough?</h2>
-    <div class="written" data-author="Pedro">
+    <div>
       <p>The students' answer was clear: yes, but only with conditions. So which conditions? Where do we set the bar? There are at least four possible answers, and every step up makes the cars safer and keeps them off the road for longer:</p>
       <ol class="bar-steps">
         <li><strong>Better than the average driver:</strong> fewer crashes per mile than us.</li>
@@ -428,18 +427,18 @@
         <li><strong>Better in every situation:</strong> never worse than a human, case by case.</li>
         <li><strong>Zero risk:</strong> never reached. Waiting for it means never launching.</li>
       </ol>
-      <p>Germany's Ethics Commission on Automated and Connected Driving (2017) gave one of the first official answers: automated driving is justified only if it brings a <em>positive risk balance</em> compared with human driving, and it must never rank people by age or gender. The new UN regulation of 2026 sets a similar bar: performance that matches or exceeds that of a competent human driver.</p>
+      <p>Germany's Ethics Commission on Automated and Connected Driving (2017) gave one of the first official answers: automated driving is justified only if it brings a <em>positive risk balance</em> compared with human driving. The new UN regulation of 2026 sets a similar bar: performance that matches or exceeds that of a competent human driver.</p>
 
       <h3>Waiting for proof has a cost</h3>
-      <p>Proving that a car is safer by test driving alone would take billions of miles, which could take decades (<a href="https://doi.org/10.1016/j.tra.2016.09.010">Kalra &amp; Paddock, 2016</a>). And time costs lives too: the same researchers estimated that deploying cars only 10% better than human drivers would save more lives over the following decades than waiting until they are 75% or 90% better (<a href="https://www.rand.org/pubs/research_reports/RR2150.html">Kalra &amp; Groves, 2017</a>). This is the strongest argument for "launch first".</p>
+      <p>As we saw in the technical section, proving that a car is safer by test driving alone could take decades. And time costs lives too: the same RAND researchers found that deploying cars only 10% better than human drivers would save more lives over the following decades than waiting until they are 75% or 90% better (<a href="https://www.rand.org/pubs/research_reports/RR2150.html">Kalra &amp; Groves, 2017</a>). This is the strongest argument for "launch first".</p>
 
       <h3>Who measures matters</h3>
-      <p>Today's best evidence comes from the same fleet measured twice. Waymo reports 82% fewer injury crashes than humans over 271 million driverless miles; the independent IIHS study finds 68% fewer police-reportable crashes. Both say the cars are safer, but the gap between the numbers shows that "safe enough" depends on who counts and what counts as a crash. A bar is only as good as the independent data used to check it.</p>
+      <p>Today's best evidence is the same fleet measured twice: 82% fewer injury crashes by Waymo's count, 68% fewer police-reportable crashes by the independent IIHS. Both say the cars are safer, but the gap between the numbers shows that "safe enough" depends on who counts and what counts as a crash. A bar is only as good as the independent data used to check it.</p>
 
       <h3>Safe enough for whom?</h3>
       <p>An average is not a distribution. A car can be safer on average and still move risk onto people who never chose it: Elaine Herzberg, the pedestrian in San Francisco, the child in the Foote case. And an average says nothing about the human left to supervise it, who becomes the moral crumple zone when things go wrong.</p>
 
-      <h3>Our answer</h3>
+      <h3>What the evidence points to</h3>
       <p>"Safe enough" is not a single number; it is a process that society agrees on before the cars arrive:</p>
       <ul>
         <li><strong>A clear starting bar:</strong> a positive risk balance against careful human drivers, shown in the conditions where the car will actually operate.</li>
@@ -469,7 +468,7 @@
   <!-- ===================================================================== -->
   <section id="references" class="references">
     <h2>References</h2>
-    <div class="written" data-author="Pedro · checked 23 Nov and 17 Dec 2026">
+    <div>
       <h4>Academic</h4>
       <ol>
         <li>Awad, E., Dsouza, S., Kim, R., Schulz, J., Henrich, J., Shariff, A., Bonnefon, J.-F. &amp; Rahwan, I. (2018). The Moral Machine experiment. <em>Nature</em>, 563(7729), 59-64. <a href="https://doi.org/10.1038/s41586-018-0637-6">doi:10.1038/s41586-018-0637-6</a></li>
