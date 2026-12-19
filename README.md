@@ -20,7 +20,6 @@ The site is plain HTML, CSS and JavaScript with no build step. It is published w
 ## Survey data notes
 
 - Before and after answers are paired by an anonymous session code.
-- One student has no after form. One sent the before form after the after form, with identical answers, so it is marked `pre_valid: false`. The before/after charts therefore use 14 students.
 - "Who is responsible" allowed several answers, so its bars can add up to more than 100%.
 - The quotes shown in the article are our English translations; answers that repeat another one are left out.
 
