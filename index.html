@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Is Safe Enough? Autonomous Vehicles and the Icarus Dilemma</title>
+  <meta name="description" content="Group CS2, AI and Society: three driverless-car crashes, how the US and Europe regulate them, who pays, and what 16 secondary school students in Porto think.">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script>if (/[?&]review\b/.test(location.search)) document.documentElement.classList.add("review");</script>
+</head>
+<body>
+
+<!--
+  THIS BLOG POST IS THE FINAL REPORT. Structure: project guidelines Section B (case study) + Section C
+  (practical activity and reflection). Final link on Moodle by 20 Dec 2026.
+
+  REVIEW MODE: open index.html?review to outline, in blue, the parts each teammate should still check
+  (<div class="written" data-author="...">). Readers without ?review see normal text.
+-->
+
+<header class="hero">
+  <p class="kicker">AI and Society · Group CS2 · FCUP · The Icarus Dilemma</p>
+  <h1>What is "safe enough"?</h1>
+  <p class="subtitle">Autonomous vehicles and the Icarus Dilemma: launch first or regulate first, and who pays the price of progress?</p>
+  <p class="byline">Eduarda Neves, Francisco Carqueija, Pedro Pereira, Simão Gomes, Soraia Costa · <time datetime="2026-12">December 2026</time></p>
+</header>
+
+<nav class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#context">Context and problem definition</a></li>
+    <li><a href="#technical">Technical aspects</a></li>
+    <li><a href="#outcomes">Outcomes and implications</a></li>
+    <li><a href="#response">Societal response and critical reflection</a></li>
+    <li><a href="#activity">Practical activity: in someone else's shoes</a></li>
+    <li><a href="#learned">What we learned</a></li>
+    <li><a href="#conclusion">What is safe enough?</a></li>
+    <li><a href="#materials">Materials</a></li>
+    <li><a href="#references">References</a></li>
+    <li><a href="#team">The team</a></li>
+  </ol>
+</nav>
+
+<main class="article">
+
+  <section id="tldr" class="tldr">
+    <div>
+      <p>
+        <strong> In short. </strong> 
+        Driverless cars promise to remove the human error behind most crashes,
+        but they learn on public roads, among people who never agreed to the experiment. We studied three 
+        crashes (Tesla 2016, Uber 2018, Cruise 2023), compared how the US ("launch first") and Europe
+        ("approve first") regulate, and asked who pays when nobody is driving. That analysis showed us that what
+        keeps these cars off Portuguese roads is less the technology than decisions society has yet to take, so we
+        took the dilemma to 16 students at Escola Secundária de Ermesinde, who stepped into the shoes of four people from
+        Porto. They left more cautious than they came in, almost all would allow these cars only after 
+        strict certification, and the case that stayed with them was a blind woman who could finally get home alone.
+        What the cases and the classroom showed us is that it cannot be one number: it depends on who measures the safety, 
+        who decides when a car is ready, and who carries the risk while the technology is still learning.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="context">
+    <h2>Context and problem definition</h2>
+
+    <div>
+      <p>Road traffic kills about 1.16 million people a year worldwide, according to the <a href="https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries">World Health Organization</a>. A US government survey of crashes assigned the "critical reason" (the last failure before the crash) to the driver in 94% of cases, mostly recognition errors such as inattention, and decision errors such as speeding (<a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/812115">NHTSA, 2015</a>). NHTSA warns that this is not the same as the cause of the crash or the person at fault. Still, the promise of autonomous vehicles follows from that number: a car that never gets tired, drunk or distracted should crash less.</p>
+      <p>The ambition goes beyond safety. Driverless cars could give independence to people who cannot drive, such as older people, blind people or wheelchair users. Companies see a large market in transport without paying a driver, and governments see a race for leadership in AI.</p>
+      <p>That promise has already left the lab. Fully driverless taxis carry paying passengers in more than ten US cities. In Europe the first commercial robotaxi service started in Zagreb in 2026, still with safety operators on board, and most others are pilots. Portugal has allowed supervised testing on public roads only since July 2026.</p>
+      <p><strong>The problem.</strong> Driverless cars learn and are tested on public roads, among people who never agreed to take part. Society has not yet settled three questions: how safe is "safe enough", who decides when a car is ready, and who is responsible when it hurts someone. This is our version of the Icarus Dilemma: is the technology flying faster than our ability to govern it?</p>
+      <p><strong>How this post follows the problem.</strong> We start with how the technology works and where it broke in three real crashes (technical aspects), then what those crashes revealed about benefits, risks and who carries them (outcomes), and how courts, regulators and ethicists responded (societal response). That analysis showed us that, in Portugal, the main obstacle is not the technology but decisions that are still to be taken, and that these decisions depend on what the public understands. So we took them to a secondary school (practical activity). We end with what we learned and what "safe enough" means to us.</p>
+
+      <h3>Who is involved</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Actor</th><th scope="col">Examples</th><th scope="col">Main interest</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Companies</th><td>Waymo, Tesla, Uber, Cruise (GM), Baidu Apollo Go, Pony.ai</td><td>Deploy fast, gain market share, learn from real driving data</td></tr>
+            <tr><th scope="row">Regulators</th><td>NHTSA and state agencies (US), EU type-approval authorities, UNECE, IMT (Portugal)</td><td>Allow innovation while protecting the public</td></tr>
+            <tr><th scope="row">Users</th><td>Passengers and people who cannot drive</td><td>Cheaper, safer, more independent mobility</td></tr>
+            <tr><th scope="row">Affected communities</th><td>Pedestrians, cyclists, other drivers, taxi and truck drivers</td><td>Safety on shared roads <p> Their jobs</p></td></tr>
+            <tr><th scope="row">Researchers</th><td>Safety engineers, ethicists, social scientists, insurers</td><td>How to measure safety <p>Who bears the risk </p> </td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="technical">
+    <h2>Technical aspects</h2>
+
+    <div>
+      <p>To see why these questions are hard, we first need to know how the car makes a decision, because each of the crashes we studied broke a specific part of that process.</p>
+      <h3>See, think, act</h3>
+      <p>An autonomous vehicle runs a continuous loop between sensors, AI models and actuators.</p>
+      <ul>
+        <li><strong>See (perception).</strong> Cameras capture colour, signs and lane markings. Radar measures distance and relative speed with radio waves and keeps working in rain or fog. LiDAR fires laser pulses to build a precise 3D map. <em>Sensor fusion</em> combines the three, because each fails in different conditions. Deep neural networks then detect and classify every object in real time (car, cyclist, pedestrian, obstacle) and track it from frame to frame.</li>
+        <li><strong>Think (prediction and planning).</strong> For each tracked object the system predicts where it will go, and the class matters: a pedestrian may cross the road, a cyclist usually travels with the traffic. The planner then chooses a safe path that follows the traffic rules. Every car runs on a "rulebook", a ranked set of preferences such as "do not hit anyone" above "do not cross a solid line".</li>
+        <li><strong>Act (control and safety layers).</strong> The controller turns the plan into steering, throttle and brake commands. Independent safety layers sit on top: automatic emergency braking (AEB), a "minimal risk condition" (stopping or pulling over safely when something fails) and, below full autonomy, a handover to a human.</li>
+      </ul>
+
+      <figure class="figure diagram">
+        <svg viewBox="0 0 720 300" role="img" aria-labelledby="dg-title dg-desc">
+          <title id="dg-title">See, think, act, and where each crash failed</title>
+          <desc id="dg-desc">Three boxes in a loop: see (perception), think (prediction and planning) and act (control and safety layers), plus the human supervisor. Tesla 2016 failed at perception and supervision; Uber 2018 at perception, prediction and safety layers; Cruise 2023 at prediction and in its post-crash manoeuvre.</desc>
+          <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-arrowhead"/></marker></defs>
+          <g class="dg-box"><rect x="20" y="40" width="190" height="110" rx="10"/><text x="115" y="72" class="dg-h">SEE</text><text x="115" y="95">Cameras · Radar · LiDAR</text><text x="115" y="115">Detect and classify</text><text x="115" y="135">Track each object</text></g>
+          <g class="dg-box"><rect x="265" y="40" width="190" height="110" rx="10"/><text x="360" y="72" class="dg-h">THINK</text><text x="360" y="95">Predict each path</text><text x="360" y="115">Plan with the rulebook</text><text x="360" y="135">Decide to brake or steer</text></g>
+          <g class="dg-box"><rect x="510" y="40" width="190" height="110" rx="10"/><text x="605" y="72" class="dg-h">ACT</text><text x="605" y="95">Steer · accelerate · brake</text><text x="605" y="115">Emergency braking</text><text x="605" y="135">Minimal risk manoeuvre</text></g>
+          <line x1="210" y1="95" x2="262" y2="95" class="dg-line" marker-end="url(#arr)"/>
+          <line x1="455" y1="95" x2="507" y2="95" class="dg-line" marker-end="url(#arr)"/>
+          <path d="M605,40 C605,8 115,8 115,37" class="dg-line dg-dash" marker-end="url(#arr)"/>
+          <text x="360" y="20" class="dg-note">the loop repeats many times per second</text>
+          <g class="dg-fail"><text x="115" y="178">Tesla 2016: not designed to</text><text x="115" y="196">detect crossing traffic</text><text x="115" y="222">Uber 2018: pedestrian never</text><text x="115" y="240">classified as a pedestrian</text></g>
+          <g class="dg-fail"><text x="360" y="178">Uber 2018: path history reset</text><text x="360" y="196">at every reclassification</text><text x="360" y="222">Cruise 2023: did not foresee</text><text x="360" y="240">the hit-and-run collision</text></g>
+          <g class="dg-fail"><text x="605" y="178">Uber 2018: 1 s braking delay,</text><text x="605" y="196">Volvo AEB switched off</text><text x="605" y="222">Cruise 2023: "safe" pull-over</text><text x="605" y="240">dragged the victim 20 ft</text></g>
+          <text x="360" y="285" class="dg-note">Human supervisor (Tesla driver, Uber safety operator): expected to catch everything, distracted in both cases</text>
+        </svg>
+        <figcaption>The perception-decision-action loop, and where each of our three crashes broke it. Sources: NTSB (2017, 2019), Koopman (2024).</figcaption>
+      </figure>
+
+      <h3>Levels of automation</h3>
+      <p>The SAE J3016 standard defines six levels, and the difference between them is about <em>who is responsible for watching the road</em>, not about how clever the car seems.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Level</th><th scope="col">Who drives</th><th scope="col">Example from this post</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0-1</th><td>The human, with warnings or a single assist (e.g. cruise control)</td><td>Most cars on Portuguese roads</td></tr>
+            <tr><th scope="row">2</th><td>The system steers and brakes, but the human must supervise all the time</td><td>Tesla Autopilot, 2016 crash</td></tr>
+            <tr><th scope="row">3</th><td>The system drives in limited conditions; the human must take over when asked</td><td>Motorway traffic-jam pilots</td></tr>
+            <tr><th scope="row">4</th><td>The system drives itself, with no human needed, but only inside its <em>operational design domain</em> (a mapped area, certain weather)</td><td>Waymo and Cruise robotaxis <p> Uber's test car was a developmental system of this kind, with a safety operator </p></td></tr>
+            <tr><th scope="row">5</th><td>Drives anywhere a human could</td><td>Does not exist yet</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The levels explain the two kinds of failure in our cases. At Level 2 the weak point is the human, who must stay alert while doing almost nothing. At Level 4 the weak point is the long tail of situations the system was never designed or trained for.</p>
+
+      <h3>Data and the long tail</h3>
+      <p>Perception models learn from recorded driving, so common situations are well represented and rare ones are not. Uber's design "did not include consideration for jaywalking pedestrians" (NTSB, 2019). As the AI researcher Neil Lawrence explained, the system needed to know whether an object was a person, a vehicle or a bicycle to predict how it would move, and Elaine Herzberg, a pedestrian <em>pushing</em> a bicycle, fell into a gap between categories (<a href="https://ethicsunwrapped.utexas.edu/case-study/a-i-accountability-whos-at-the-wheel">Ethics Unwrapped</a>). Fairness is a related concern: research on academic detection models found lower accuracy for pedestrians with darker skin (<a href="https://arxiv.org/abs/1902.11097">Wilson et al., 2019</a>). Those were not commercial systems, but the lesson is that the people under-represented in the data are the ones the car sees worst.</p>
+      <p>The rules themselves are a second source of difficulty. Traffic laws are local, often ambiguous, and differ from how people actually drive. A car that follows the law exactly (a complete stop at every stop sign, never a km/h over the limit) can surprise the humans around it, and many minor robotaxi crashes are human drivers hitting a car that was "in the right".</p>
+
+      <h3>Safeguards</h3>
+      <ul>
+        <li><strong>Operational design domain:</strong> the car only drives where and when it was validated (Waymo, for example, does not carry passengers on all motorways).</li>
+        <li><strong>Human backup:</strong> safety drivers during testing, remote operators who can give guidance but do not steer in real time.</li>
+        <li><strong>Data recorders:</strong> Portugal's test regime requires a "black box" that records 10 times per second.</li>
+        <li><strong>Over-the-air updates:</strong> a fix can reach the whole fleet at once ("collective fleet learning"), but so can a new bug.</li>
+        <li><strong>EU AI Act requirements for high-risk AI</strong>, which reach vehicles through type-approval: continuous risk management (Art. 9), data quality (Art. 10), automatic logging (Art. 12), transparency about limits (Art. 13), human oversight designed against automation bias (Art. 14), and accuracy and robustness in adverse conditions (Art. 15).</li>
+      </ul>
+
+      <h3>How do you measure safety?</h3>
+      <p>Fatal crashes are rare per mile driven, so proving statistically that a car is safer than humans needs an enormous distance: hundreds of millions of miles, and for some comparisons hundreds of billions (<a href="https://doi.org/10.1016/j.tra.2016.09.010">Kalra &amp; Paddock, 2016</a>). Companies therefore combine real miles with simulation and test tracks, and report crash rates against human benchmarks. Disengagements (how often a safety driver takes over) are a weaker measure, because companies define and report them differently. As we show below, the same fleet can produce different safety numbers depending on who measures and what counts as a crash.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="outcomes">
+    <h2>Outcomes and implications</h2>
+
+    <div>
+      <p>Knowing how the car works, we can look at what it has delivered so far: the benefit that justifies the technology, and the failures that test it.</p>
+      <h3>The promised benefit</h3>
+      <p>The strongest evidence for the benefits comes from the industry itself. Waymo reports that, through June 2026, its cars drove 271 million miles with no human driver. Compared with human drivers on the same roads, it counts <strong>82% fewer crashes with any injury</strong> and <strong>95% fewer crashes with serious injury or worse</strong>, regardless of who was at fault (<a href="https://waymo.com/safety/impact/">Waymo Safety Impact</a>). An earlier version of the analysis, at 7.1 million miles, was peer-reviewed (<a href="https://doi.org/10.1080/15389588.2024.2380786">Kusano et al., 2024</a>). An independent study by the US Insurance Institute for Highway Safety, using police-reportable crashes from 2021 to 2024, found <strong>68% fewer</strong> crashes per mile than human drivers in the same areas (<a href="https://iihs.org/news/detail/waymos-driverless-cars-crash-less-often-than-people">IIHS, 2026</a>).</p>
+      <div class="tight">
+        <p>Three cautions apply.</p>
+        <p>The company's figures are compared against an estimated human benchmark and exclude motorways.</p>
+        <p>The IIHS study relied on Waymo's own mileage and warns that many human crashes are never reported.</p>
+        <p>Both describe one company's Level 4 robotaxis, not every system sold as "self-driving".</p>
+        <p>The crashes below show what happens in the gaps.</p>
+      </div>
+
+      <h3>When things go wrong: three crashes</h3>
+      <ol class="timeline">
+        <li>
+          <span class="when">7 May 2016</span>
+          <h3>Tesla Autopilot, Williston, Florida</h3>
+          <p>A Tesla Model S on Autopilot, a Level 2 driver-assistance system, was travelling at 74 mph (the limit was 65) when a truck turned left across its path. Neither Autopilot nor the emergency braking reacted, and the car passed under the trailer, killing the driver, Joshua Brown. Tesla publicly blamed the white trailer against a bright sky. The NTSB found something more basic: the system <em>was not designed to</em> detect traffic crossing its path at all. In the words of an NTSB board member, the system "worked as designed", but was designed for limited tasks in a limited range of environments (<a href="https://www.bbc.com/news/technology-41242884">BBC, 2017</a>).</p>
+          <p>Autopilot was active for 37 of the 41-minute trip, and the driver's hands were detected on the wheel for a total of 25 seconds. The NTSB named the truck driver's failure to yield and the car driver's overreliance on automation as the probable cause. It added that Tesla's design allowed prolonged disengagement and use on roads the manual said to avoid (<a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1702.pdf">NTSB, 2017</a>).</p>
+          <p><strong>Risk accepted:</strong> a driver-assistance system that drivers could treat as self-driving, usable outside the conditions it was built for, under a name ("Autopilot") that suggests more than it does.</p>
+        </li>
+        <li>
+          <span class="when">18 March 2018</span>
+          <h3>Uber ATG, Tempe, Arizona</h3>
+          <p>An Uber test vehicle in self-driving mode hit Elaine Herzberg, 49, as she pushed a bicycle across the road at night, outside a crosswalk. The system detected her 5.6 seconds before impact but never classified her as a pedestrian. It switched between vehicle, unknown object and bicycle, and each change discarded her tracking history, so it never predicted her path.</p>
+          <p>Only 1.2 seconds before impact did it decide a collision was imminent. It then waited a deliberate 1-second "action suppression" period, added to avoid false alarms, and was not allowed to brake hard just to reduce the impact. Uber had also switched off the Volvo's own emergency braking for the whole time the car drove itself. The safety operator was streaming a TV show on her phone and looked up about 1 second before the car struck Herzberg at 39 mph.</p>
+          <p>The NTSB named the operator's distraction as the probable cause. Contributing factors were Uber's inadequate safety culture, the pedestrian crossing outside a crosswalk while impaired, and Arizona's insufficient oversight of testing (<a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf">NTSB, 2019</a>).</p>
+          <p><strong>Risk accepted:</strong> removing safety layers during public-road testing and relying on one human to watch a system for hours, which Bainbridge (1983) had warned people do badly.</p>
+        </li>
+        <li>
+          <span class="when">2 October 2023</span>
+          <h3>Cruise, San Francisco</h3>
+          <p>A human driver hit a pedestrian and fled, throwing her into the path of a Cruise robotaxi with no one inside. The robotaxi was travelling at about 19 mph. It had predicted paths for both the car and the pedestrian that were "consistent with a potential collision", but did not consider that they might collide. It braked only at impact.</p>
+          <p>Its collision system then misjudged the crash as a side impact and began pulling over to reach a "minimal risk condition". It did not register that the woman was trapped underneath and dragged her about 20 feet at up to 7.7 mph. Remote operators connected within seconds, but the manoeuvre was already under way. Cruise's first accounts to regulators then left the dragging out (<a href="https://arxiv.org/abs/2402.06046">Koopman, 2024</a>).</p>
+          <p><strong>Risk accepted:</strong> automated decisions taken faster than any human could check them, and a "safety" manoeuvre that made the harm worse.</p>
+        </li>
+      </ol>
+
+      <h3>What the three cases have in common</h3>
+      <ul>
+        <li><strong>Situations outside the design:</strong> a truck turning across a highway and a person crossing outside a crosswalk are everyday events for a human driver; only a person trapped under the car is truly rare. Yet none of the three was covered by what the systems had been designed or tested for.</li>
+        <li><strong>The human as last line of defence:</strong> a supervising human was expected to catch every failure, in a role people are known to perform poorly.</li>
+        <li><strong>Choices made for convenience:</strong> Autopilot allowed on any road, emergency braking switched off to avoid false alarms, a pull-over manoeuvre started automatically. Each was a design decision, not a random fault.</li>
+      </ul>
+    </div>
+
+    <h3>Who benefits, who carries the risk</h3>
+    <div>
+      <p>Being safe enough for the people who buy or ride in these cars is not the same as being fair to everyone else on the road. Look at who was hurt in the three crashes:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Chose the risk?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Joshua Brown</th><td>Tesla driver, 2016</td><td>Yes: he bought and switched on Autopilot</td></tr>
+            <tr><th scope="row">Elaine Herzberg</th><td>Pedestrian, Uber crash, 2018</td><td>No</td></tr>
+            <tr><th scope="row">The San Francisco pedestrian</th><td>Victim of a hit-and-run, then dragged by Cruise, 2023</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Who gains:</strong> companies that learn from real-world data and win the market, passengers who get cheaper or safer rides, and, potentially most, people who cannot drive, such as older, blind or disabled people who depend on others to get around.</li>
+        <li><strong>Who carries the risk:</strong> pedestrians, cyclists and other drivers, who share the road with test vehicles without being asked. Stilgoe (2018) describes this as "social learning": society learns how safe the technology is by being exposed to it.</li>
+        <li><strong>Inclusion has conditions:</strong> a car adapted for a blind passenger does not help if the city is not adapted, for example if it stops beside a pavement with no ramp or in the middle of roadworks. A blind passenger also needs a way to find the right car without help.</li>
+        <li><strong>Jobs:</strong> taxi, bus, truck and delivery drivers carry the economic cost, especially older drivers close to retirement, who have the least time to retrain.</li>
+        <li><strong>Trust:</strong> every crash, and especially every attempt to hide information (Cruise), damages acceptance of the whole technology, not just of one company.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="response">
+    <h2>Societal response and critical reflection</h2>
+    <p>Each crash forced a response: from courts, from regulators and, more slowly, from ethics. Following those responses shows the real shape of the dilemma. Whether driverless cars reach our streets depends less on what the technology can do than on rules we still have to agree on.</p>
+
+    <h3>Legal consequences of the three crashes</h3>
+    <div>
+      <ul>
+        <li><strong>Tesla 2016:</strong> NHTSA closed its investigation in January 2017 without finding a defect or ordering a recall. The NTSB recommended that manufacturers limit Level 2 systems to the roads they were designed for and monitor driver attention better. Years later, in a different Autopilot crash, a Miami jury found Tesla partly responsible (August 2025, $243 million), one of the first verdicts of its kind.</li>
+        <li><strong>Uber 2018:</strong> Arizona's governor suspended Uber's testing and the company stopped its programme. Prosecutors decided in 2019 that Uber itself would not face criminal charges. The safety operator, Rafaela Vasquez, was charged with negligent homicide and in 2023 pleaded guilty to endangerment, receiving three years of supervised probation. Uber sold its self-driving unit in 2020.</li>
+        <li><strong>Cruise 2023:</strong> California suspended Cruise's driverless permits weeks after the crash. Cruise paid a $1.5 million NHTSA penalty for failing to report the dragging fully, and agreed to a $500,000 criminal fine for a false report. In December 2024, GM shut down the robotaxi business.</li>
+      </ul>
+      <p>The pattern is what Elish (2019) calls a <strong>moral crumple zone</strong>: when an automated system fails, the nearest human absorbs the blame, like the crumple zone of a car absorbs the impact. Uber's safety operator was prosecuted, Uber wasn't. Media coverage followed the same line in each case: early reports focused on the human (the driver who trusted Autopilot, the operator watching TV), and only the investigations months later turned attention to the design decisions behind them.</p>
+    </div>
+
+    <div>
+      <h3>Two philosophies: launch first or approve first</h3>
+      <p>The US and Europe have answered these crashes in opposite ways. The difference explains why robotaxis are a commercial service in one and mostly a pilot project in the other.</p>
+      <p><strong>United States: launch first, correct later.</strong> There is no pre-market approval: manufacturers certify their own vehicles. The federal regulator, NHTSA, acts afterwards through mandatory crash reporting (the <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting">Standing General Order</a>), investigations and recalls. States issue the permits to operate a service. In 2026 this approach went further. A July interim rule allowed vehicles built <em>before</em> an exemption from safety standards was granted to be covered by it. In September, Tesla began carrying passengers in Austin in its Cybercab, which has no steering wheel or pedals, and NHTSA opened an audit of how Tesla had certified it the next day. Deployment first, questions after.</p>
+      <p><strong>European Union: approve first, launch later.</strong> No vehicle reaches the market without <em>type-approval</em>. <a href="https://eur-lex.europa.eu/eli/reg_impl/2022/1426">Regulation (EU) 2022/1426</a> allows fully driverless vehicles only in small series and for defined uses, such as shuttles on fixed routes. The <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/en">AI Act</a> sorts AI into four risk levels (unacceptable, high, limited, minimal), and AI acting as a vehicle safety component is <strong>high-risk</strong>. Its requirements reach cars through the type-approval rules. In June 2026 the UN body that harmonises vehicle rules (UNECE WP.29) adopted the first international regulation for automated driving systems, which requires a safety case and continuous in-service monitoring. The price of this caution is time: Europe's first commercial robotaxi service, in Zagreb, still runs with safety operators on board.</p>
+
+      <div class="table-wrap">
+        <table>
+          <caption>The two models side by side</caption>
+          <thead>
+            <tr><th scope="col"></th><th scope="col">United States</th><th scope="col">European Union</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">When safety is checked</th><td>After deployment: crash reports, investigations, recalls</td><td>Before deployment: type-approval</td></tr>
+            <tr><th scope="row">Driverless robotaxis today</th><td>Commercial service in 10+ cities</td><td>One commercial service with safety operators; <p> Pilots </p></td></tr>
+            <tr><th scope="row">Treatment of AI</th><td>No AI-specific law for vehicles</td><td>High-risk under the AI Act, applied through type-approval</td></tr>
+            <tr><th scope="row">Compensating victims</th><td>Lawsuits, often years later</td><td>Compulsory insurance, then product liability</td></tr>
+            <tr><th scope="row">Main strength</th><td>Fast learning from real roads</td><td>Public protected before deployment</td></tr>
+            <tr><th scope="row">Main risk</th><td>Progress outruns oversight</td><td>Lives lost while waiting for benefits</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Portugal: supervised testing</h3>
+      <p><a href="https://www.publico.pt/2026/06/08/enter/noticia/carros-conducao-autonoma-ja-podem-testados-portugal-2177469">Decree-Law no. 113/2026</a> has allowed autonomous vehicle tests on public roads since 9 July 2026. Every test needs an IMT licence and human supervision, either a driver on board or a remote operator. Test cars must drive 20 km/h below the speed limit, carry a black box that records 10 times per second, and hold insurance at four times the usual minimum. In September 2026, Portugal also signed the EU's <a href="https://transport.ec.europa.eu/news-events/news/portugal-slovakia-and-norway-join-cross-border-initiative-autonomous-vehicle-testbeds-2026-09-29_en">cross-border testbed declaration</a>, bringing it to 22 countries. That declaration is a statement of intent, not a law. Portugal follows the European model but is trying to speed it up. Testing is now legal, but the bigger questions, such as when a service may carry passengers with no one supervising and who answers for it, are still open. That is why our practical activity is set in Porto, right after this new law.</p>
+
+      <h3>Who pays?</h3>
+      <p>With no driver, the question splits in two: who is <em>responsible</em>, and who <em>pays</em> the victim? A good system compensates victims quickly and works out responsibility afterwards. The main options:</p>
+      <ul>
+        <li><strong>Compulsory motor insurance:</strong> the victim claims from the insurer without proving fault, and the insurer recovers from the manufacturer. This is already the EU rule (<a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021L2118">Directive 2021/2118</a>), and Portugal's test regime raises the minimum cover.</li>
+        <li><strong>Product liability:</strong> the new <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853">EU Product Liability Directive (2024/2853)</a> treats software and AI as products, and lets courts presume a defect when the technology is too complex for the victim to prove one. Member States had until 9 December 2026 to bring it into national law (Art. 22), and most had not done so by then.</li>
+        <li><strong>A guarantee fund:</strong> every EU country already has one for uninsured or untraced vehicles. It could be extended to autonomous vehicle crashes and financed by a levy on operators.</li>
+        <li><strong>One responsible operator:</strong> the UK's <a href="https://www.legislation.gov.uk/ukpga/2024/10/contents/enacted">Automated Vehicles Act 2024</a> names a company answerable for the car's driving, and the person inside is not liable while the system drives.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h3>Even a safe car has to choose</h3>
+      <p>Everything so far is about cars that fail. But imagine the technology works: it sees every pedestrian and brakes in time. In the rare crash it cannot avoid, it will still do <em>something</em>, and that something was decided months earlier by the people who wrote its rules. So the question "who decides?" does not end with regulators: it reaches inside the car's code. This is where the ethical debate about autonomous vehicles usually starts, and we looked at it from two sides.</p>
+      <p><strong>Asking the world.</strong> The Moral Machine experiment collected 40 million decisions from 233 countries and territories on who a car should spare in an unavoidable crash, and found clear differences between cultural regions (<a href="https://doi.org/10.1038/s41586-018-0637-6">Awad et al., 2018</a>). Germany's Ethics Commission on Automated Driving (2017) set a limit that no survey can override: a car may never rank people by personal features such as age or gender.</p>
+      <p><strong>Inside a company: the Foote Motor case.</strong> Surveys show what people want, but not how a company turns that into a rule, or what happens when the rule is tested. To see that process, we used a fictional teaching case from Princeton University's AI ethics series, built on real debates (<a href="https://aiethics.princeton.edu/case-studies/">Princeton Dialogues on AI and Ethics, Case Study 7</a>). Foote Motor, an old American carmaker fighting to survive, creates an autonomous vehicle division led by Philomena Foote, who has degrees in engineering, computer science and philosophy. She has two goals at once: save the company, and save lives.</p>
+      <p><strong>Who writes the rulebook?</strong> Philomena brings the whole team into the decision: engineers, designers, product managers and lawyers. Lawyers want the car to follow the written law and leave liability to be settled later while engineers want "good driving" written mathematically. A human driver decides in fractions of a second but an autonomous car's decision is made months earlier, by a committee.</p>
+      <p><strong>The beach.</strong> Philomena tests her team with a thought experiment. Person A can save one stranded beachgoer or five others, not both. Person B can save five, but only by running over one bystander. Philomena says A may save the five but B may not: <em>doing</em> harm is different from <em>allowing</em> it. The utilitarians on the team say both cases are the same, save the most lives, and some want to weigh the "quality" of each life. The deontologists say lives cannot be compared and a car should never be designed to kill. The product manager asks whether thought experiments are the right tool at all.</p>
+      <p><strong>Asking the public.</strong> With no consensus, the team uses polls and focus groups ("folk intuition"). The final rules weigh the probability of harm, its severity and the number of people involved, and <strong>put passengers first</strong>. In practice, the car behaves like the average local driver would.</p>
+      <p><strong>The crash.</strong> The cars obey the law better and crash less than humans. Then a child runs into the street after a ball in front of a car at 45 mph. Keep going, and the child very likely dies or swerve into the median, and the passengers are at risk. With similar risks and passengers first, the car keeps going. Foote reports it and takes full responsibility. Two investigations find no defect. <em>It worked as designed.</em></p>
+      <p><strong>Three objections</strong> follow: if it worked as designed, it was designed to hit a child, so the public demands transparency and a voice in the design, fearful drivers panic around the cars while overconfident ones take more risks, and unions warn about drivers' jobs, so Foote considers retraining, scholarships, a transition fund and even a universal basic income. Finally, Foote lets the public vote on dilemmas through a university platform, and finds broad differences between nations: each community would need a different car.</p>
+      <p><strong>Why it matters for us.</strong> The fiction mirrors the real cases. "It worked as designed" is almost what the NTSB said about Tesla. The passengers-first rule shows the risk falling on someone who did not choose it. The public vote echoes the Moral Machine experiment. But the case also has a limit: our three real crashes were failures of perception and oversight, not trolley-problem choices. The dilemma that matters most in practice is not who the car should hit, but how good it must be before it drives among us.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="activity">
+    <h2>Practical activity: in someone else's shoes</h2>
+
+    <div class="written" data-author="Pedro, from the session files · Eduarda Neves + Simão Gomes to review">
+      <h3>Why we went to a school</h3>
+      <p>Our case study led to one conclusion: what keeps driverless cars off Portuguese roads is not only the technology. The same cars already carry paying passengers in US cities. Here, the barrier is a set of decisions society has not yet taken: how safe is safe enough, who approves a car, and who pays when it fails. The new testing law shows that these decisions are being taken now. And, as Stilgoe argues and as both the Moral Machine and the Foote case suggest, they should not be left to companies and regulators alone, because they depend on what the public understands and accepts.</p>
+      <p>That made raising awareness the purpose of our activity, not an add-on. We chose secondary school students because they are the generation that will meet these cars as passengers, pedestrians, cyclists, future drivers and voters, and because at their age most opinions about AI come from headlines rather than from how it works. Two questions shaped the session and its before-and-after questionnaire: does understanding how these cars work and fail change what students think of them, and does seeing the problem through someone else's eyes change it further?</p>
+
+      <h3>Why a role-play</h3>
+      <p>Our first plan was a debate with three groups (a company, regulators and citizens) using role sheets. We changed it for two reasons. We wanted students to reason from situations they could recognise in their own city, rather than defend institutional positions; and the professor's feedback asked us to focus on responsibility rather than blame, and to make the AI Act's risk model concrete. Our case study also kept arriving at the same point: the people most exposed to driverless cars (pedestrians, cyclists, taxi drivers, police officers) are never asked. So each group got one of them, affected by one concrete, local decision, made plausible by the new Portuguese law. Of the other ideas in our project plan, the reaction-time test survived as a game in our final presentation (see below).</p>
+
+      <h3>Design</h3>
+      <p><strong>Audience and date.</strong> A class of 16 students at Escola Secundária de Ermesinde, near Porto, on 11 December 2026. The session lasted about 90 minutes.</p>
+      <p><strong>Objectives.</strong> That students would understand how an autonomous vehicle perceives, decides and acts, and how it can fail; know the basic idea of the AI Act's risk levels and the US and EU approaches; reason about who is responsible when no one is driving; and weigh the technology from someone else's point of view, not only their own.</p>
+      <p><strong>The scenario.</strong> An autonomous mobility company wants to start commercial driverless taxis in Porto next month, at night, between Boavista and Aliados, taking advantage of the new legal opening in Portugal. What would these four people say? Each of them carries one issue from our case study: Rita the promise of inclusion, Sr. Manuel the cost to drivers' jobs, Agente Sousa accountability when no one is driving, and Carla the Uber crash.</p>
+      <figure class="figure">
+        <img src="assets/images/characters.jpg" alt="Illustrations of the four characters: Rita with dark glasses and a guide dog, Sr. Manuel, Agente Sousa in police uniform, and Carla in nurse's scrubs." width="1575" height="400" loading="lazy">
+        <figcaption>The four characters, from our presentation.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Rita, 30:</strong> blind from birth, travels with a guide dog and finishes work at a Boavista call centre at 23:30. There are few buses at that hour, and taxi and ride-hailing drivers often refuse her dog. A driverless car will never refuse her, but there is nobody inside to help if something goes wrong. <em>Central question:</em> what weighs more, the freedom to get home alone or the risk of being stuck with no human help?</li>
+        <li><strong>Sr. Manuel, 55:</strong> a taxi driver for 30 years, on exactly the night shift the company wants. He still owes money on his licence and is 11 years from retirement. <em>Central question:</em> ban driverless taxis, or negotiate fair competition and a labour transition? What is ethical here?</li>
+        <li><strong>Agente Sousa, 45:</strong> a traffic police officer who deals with drunk-driving and speeding crashes in the Baixa every weekend. <em>Central question:</em> do driverless cars at night make road safety and policing easier or harder?</li>
+        <li><strong>Carla, 35:</strong> a nurse at Hospital de Santo António who cycles the same route after her shift, between tired and distracted drivers, knowing that test cars have failed to recognise people with bicycles at night. <em>Central question:</em> is it safer to share the road with tired human drivers or with autonomous systems?</li>
+      </ul>
+
+      <p><strong>How the session ran:</strong></p>
+      <ol class="steps">
+        <li><strong>Before questionnaire</strong> (anonymous online form, about 5 minutes). Each student got a session code so their before and after answers could be paired without names.</li>
+        <li><strong>Presentation</strong> (in Portuguese): a condensed version of the case study above, so that students could reason from facts rather than headlines. It covered how the car decides, the Tesla and Uber crashes, and the European and Portuguese rules, and ended with the two sides of the dilemma, innovation and precaution. The slides are in <a href="#materials">Materials</a>.</li>
+        <li><strong>Role-play:</strong> the class split into four groups, each with one character sheet: a short scene, written in the second person, and one central question. Each group presented its answer, we discussed it with the class, and had the groups react to each other (for example, telling Sr. Manuel's group that taxi drivers refuse Rita's dog).</li>
+        <li><strong>After questionnaire</strong>, repeating the key questions and adding three reflection questions.</li>
+      </ol>
+
+      <details>
+        <summary>The character sheets each group received (translated from Portuguese)</summary>
+        <ul>
+          <li><strong>Rita, 30:</strong> It's 23:30 in Boavista, it's raining, and you have just watched another taxi or Uber cancel your trip because you have a guide dog. A driverless car will never cancel on you, but there is no one inside to help if something goes wrong. If the car stops in the middle of the avenue because of a road closure or a bump with another car, there is no one to tell you what is happening outside, and you are completely disoriented. <em>In Rita's shoes, what weighs more for you: the freedom to finally get home on your own, or the risk of ending up in a situation like this without human help?</em></li>
+          <li><strong>Sr. Manuel, 55:</strong> It's 03:00 in Aliados and you have been parked in the square for two hours without a single fare, while you watch driverless cars pick up passengers on the avenue. You have driven a taxi in Porto for 30 years, you are still paying off your licence and you are 11 years from retirement. The night shift between Boavista and Aliados has always paid your bills. <em>In Sr. Manuel's shoes, what do you defend: a total ban on driverless taxis, or negotiating fair competition and a labour transition? What do you consider ethical here?</em></li>
+          <li><strong>Agente Sousa, 45:</strong> It's 02:30 on a Saturday in Porto's Baixa and you have just arrived at another crash caused by alcohol and speeding. Every weekend you deal with the chaos of the night in this area, but now a company wants to test driverless cars between Boavista and Aliados, where there is no driver to pull over, inspect or ask for explanations if something goes wrong. <em>From the point of view of road safety and policing, does putting driverless cars in Porto's Baixa at night make police work easier or harder?</em></li>
+          <li><strong>Carla, 35:</strong> You have just finished your shift at Hospital de Santo António at 23:30 and are riding your e-bike from Boavista to Aliados. Around you pass tired drivers distracted by their phones, but now a driverless car is behind you, and you know there have been real tests in which these systems failed to detect bicycles at night. <em>For someone cycling at night in Porto, is it safer to share the road with tired and distracted human drivers, or with autonomous driving systems?</em></li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>The questionnaire</summary>
+        <p>Before: Had you heard of autonomous vehicles? Would you use one? Compared with a human driver, is it safer, equally safe or less safe? Should they be allowed on Portuguese roads? Who should be responsible for an accident (several answers allowed)? What risks do you associate with them?</p>
+        <p>After: the same questions on use, safety, authorisation and responsibility, plus: complete the sentence "For me, an autonomous vehicle is…"; did you change your opinion?; what is the main idea you take from today?; which case or perspective made you think the most?</p>
+      </details>
+    </div>
+
+    <h3>Results</h3>
+    <div id="sample-banner" class="sample-banner" hidden>
+      Sample data: these charts show made-up answers until the real survey is entered in <code>data/survey.js</code>.
+    </div>
+    <div class="stats" id="stats"></div>
+
+    <div class="written" data-author="Pedro, from the survey · Simão Gomes to review">
+      <p><strong>Walking into the room.</strong> 15 of the 16 students had already heard of autonomous vehicles, and most were sceptical: 8 of the 14 with complete answers thought these cars are less safe than a human driver. The risk they named most was system failure: "system failures", "a failure of some sensor", "programming errors" (translated from Portuguese). One student also named unemployment.</p>
+    </div>
+    <div class="chart" data-chart="prepost" data-question="ride"></div>
+    <div class="chart" data-chart="prepost" data-question="safety"></div>
+    <div class="chart" data-chart="prepost" data-question="allowed"></div>
+    <div class="chart" data-chart="prepost" data-question="liable"></div>
+    <div class="chart" data-chart="single" data-question="changed"></div>
+    <div class="chart" data-chart="single" data-question="case"></div>
+    <p class="muted">16 students answered. One did not fill in the after form, and one submitted the before form after the after form, with identical answers, so it cannot count as a "before". The before/after charts therefore use the 14 students with both forms; our presentation slides, made before this check, used 15. Answers were given in Portuguese and are translated in the charts.</p>
+
+    <div class="written" data-author="Pedro, from the survey · Simão Gomes to review">
+      <p><strong>The session made students more careful, not more enthusiastic.</strong> Before, 5 of the 14 said they would probably use an autonomous vehicle; after, 3 did. Four of the five students who changed this answer moved towards "less likely". On safety, "less safe" stayed the most common answer (8 of 14), but 9 of the 14 changed their answer, in both directions, and "safer" rose from 1 to 3. The cases seem to have unsettled opinions rather than pushed them one way.</p>
+      <p><strong>Regulate first.</strong> Before the session, 13 of 14 said these cars should be allowed only after strict certification and clear rules on responsibility. Nobody chose a plain "yes". That stayed the clear majority at the end (11 of 14), while two students moved to "No" or "Don't know".</p>
+      <p><strong>Responsibility spread out.</strong> The manufacturer or operator stayed the most common answer (8 before, 9 after). But more students named the passenger after the session (from 1 to 4), even though the cases showed how hard it is for a person to supervise automation. We come back to this below.</p>
+      <p><strong>Rita was the case that stayed with them.</strong> 8 of the 15 students who answered named her as what made them think most, usually because of inclusion: "with an autonomous car she would be more included in society". 12 of 15 said they changed their opinion at least a little.</p>
+    </div>
+
+    <h4>In their own words</h4>
+    <p class="muted">Free-text answers, translated from Portuguese by us, keeping the students' wording as close as possible. Before the session we asked what risks they saw; at the end, to complete the sentence "For me, an autonomous vehicle is…". Answers that repeated another one are left out.</p>
+    <div class="quotes" id="quotes"></div>
+
+    <h4>What came up in the role-play</h4>
+    <div class="written" data-author="Pedro, from the session notes · Eduarda Neves to review">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Character</th><th scope="col">The group's decision</th><th scope="col">Their proposal</th><th scope="col">The question that stuck</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Rita</th><td>Against, as things stand: being left without human help weighs too much</td><td>Accept it only with sounds or an app that explains the trip, voice warnings about roadworks, a button to talk to a person</td><td>"If she's blind, how does she know which car to get into?"</td></tr>
+            <tr><th scope="row">Sr. Manuel</th><td>Negotiate, don't ban</td><td>Let passengers choose: autonomous car or human driver</td><td>"Is it fair to lose a 30-year job?"</td></tr>
+            <tr><th scope="row">Agente Sousa</th><td>In favour: at night, downtown, it can help (no drunk or tired drivers)</td><td>A small sign identifying the car; police access to its data</td><td>"Who gets the fine?"</td></tr>
+            <tr><th scope="row">Carla</th><td>Against: rather share the road with tired drivers</td><td>Machines must first be trained for critical situations</td><td>"I'd rather risk a tired person than a machine."</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li>Agente Sousa's group noticed a conflict in their own proposal: police access to the car's data (speed, distance) helps enforcement but might not be ethical. They also asked how a crash report is signed when one car has no driver, and what happens when a driverless car blocks an ambulance exit.</li>
+        <li>Sr. Manuel's group compared the situation to factory automation, which also took jobs, and still asked for a fair transition.</li>
+        <li><strong>Across groups:</strong> students noticed that many people don't know what level of automation their car has, assume it is fully autonomous, and stop paying attention: exactly the Tesla pattern. Their answer was to invest in education. They also asked about driverless ambulances, and concluded that someone would still be needed to give first aid.</li>
+      </ul>
+    </div>
+
+    <div class="written" data-author="Pedro, from the final slides · Simão Gomes to review">
+      <h3>A game for the class: can you brake in time?</h3>
+      <p>One survey result worried us: more students blamed the passenger after the session than before. For our presentation to the course we wanted to show why that is unfair, so we turned one of our original activity ideas into a short reaction-time game: the audience scans a code and tests how fast they can brake. The point is not reflexes. An alert human driver needs about 1.5 seconds to see a hazard and start braking (<a href="https://doi.org/10.1207/STHF0203_1">Green, 2000</a>). Uber's system had seen Elaine Herzberg 5.6 seconds before impact, far more warning than any human gets, and still did not brake. A car that drives itself most of the time but expects a bored human to take over at the last second may be the weakest link of all.</p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="learned">
+    <h2>What we learned</h2>
+    <div class="written" data-author="Pedro · whole group to agree">
+      <p><strong>How the activity changed the students' view of AI.</strong> The students did not arrive naive: almost all had heard of autonomous vehicles and most already distrusted them. What changed was the <em>kind</em> of opinion. Before, the risk was abstract ("system failures"); after, it had faces: a blind woman, a taxi driver, a cyclist. Students left more cautious about using these cars themselves, but more open to their value for others. One summed it up: "there is no right side or wrong side in this issue". Another: AI "should always be used with human supervision".</p>
+      <p><strong>The values at stake.</strong> Each character carried one: freedom and inclusion (Rita), work and a fair transition (Sr. Manuel), control and accountability (Agente Sousa), and tolerance of error (Carla). Carla's group showed the double standard we discuss in the conclusion: they preferred a tired human to a machine, accepting a known risk over an unfamiliar one.</p>
+      <p><strong>An assumption that surprised us.</strong> More students blamed the passenger at the end of the session than at the start, after seeing two cases in which a human was expected to supervise the machine. This is the moral crumple zone in action: when the system fails, the person in the car looks responsible, even when the design made the failure likely. It tells us that explaining crashes is not enough; the responsibility of designers and regulators has to be taught explicitly.</p>
+
+      <h3>How each of us can contribute</h3>
+      <ul>
+        <li><strong>Citizens:</strong> know what level of automation your car has and what it cannot do; take part in public consultations on local deployments; report incidents.</li>
+        <li><strong>Educators:</strong> teach how AI fails, not just what it does, and use concrete local cases. Our students asked for exactly this: "we should invest in AI education".</li>
+        <li><strong>Policymakers:</strong> approve in stages with clear conditions for expanding or pausing a service; require crash data to be public and investigated independently; make sure victims are paid quickly and the operator, not the nearest human, carries final responsibility; and plan a transition for drivers whose jobs change.</li>
+        <li><strong>Technical specialists:</strong> design for the edge cases and for the humans around the car, keep safety layers on during testing, log decisions so they can be explained, publish safety cases, and do not market a Level 2 system as if it drove itself.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="conclusion">
+    <h2>What is safe enough?</h2>
+    <div class="written" data-author="Pedro">
+      <p>The students' answer was clear: yes, but only with conditions. So which conditions? Where do we set the bar? There are at least four possible answers, and every step up makes the cars safer and keeps them off the road for longer:</p>
+      <ol class="bar-steps">
+        <li><strong>Better than the average driver:</strong> fewer crashes per mile than us.</li>
+        <li><strong>Better than the best driver:</strong> as good as a careful, sober, experienced driver.</li>
+        <li><strong>Better in every situation:</strong> never worse than a human, case by case.</li>
+        <li><strong>Zero risk:</strong> never reached. Waiting for it means never launching.</li>
+      </ol>
+      <p>Germany's Ethics Commission on Automated and Connected Driving (2017) gave one of the first official answers: automated driving is justified only if it brings a <em>positive risk balance</em> compared with human driving, and it must never rank people by age or gender. The new UN regulation of 2026 sets a similar bar: performance that matches or exceeds that of a competent human driver.</p>
+
+      <h3>Waiting for proof has a cost</h3>
+      <p>Proving that a car is safer by test driving alone would take billions of miles, which could take decades (<a href="https://doi.org/10.1016/j.tra.2016.09.010">Kalra &amp; Paddock, 2016</a>). And time costs lives too: the same researchers estimated that deploying cars only 10% better than human drivers would save more lives over the following decades than waiting until they are 75% or 90% better (<a href="https://www.rand.org/pubs/research_reports/RR2150.html">Kalra &amp; Groves, 2017</a>). This is the strongest argument for "launch first".</p>
+
+      <h3>Who measures matters</h3>
+      <p>Today's best evidence comes from the same fleet measured twice. Waymo reports 82% fewer injury crashes than humans over 271 million driverless miles; the independent IIHS study finds 68% fewer police-reportable crashes. Both say the cars are safer, but the gap between the numbers shows that "safe enough" depends on who counts and what counts as a crash. A bar is only as good as the independent data used to check it.</p>
+
+      <h3>Safe enough for whom?</h3>
+      <p>An average is not a distribution. A car can be safer on average and still move risk onto people who never chose it: Elaine Herzberg, the pedestrian in San Francisco, the child in the Foote case. And an average says nothing about the human left to supervise it, who becomes the moral crumple zone when things go wrong.</p>
+
+      <h3>Our answer</h3>
+      <p>"Safe enough" is not a single number; it is a process that society agrees on before the cars arrive:</p>
+      <ul>
+        <li><strong>A clear starting bar:</strong> a positive risk balance against careful human drivers, shown in the conditions where the car will actually operate.</li>
+        <li><strong>Approval in stages:</strong> a limited licence first (small area, low speed, supervision), expanded only when independent data justifies it, and paused automatically after defined incidents.</li>
+        <li><strong>Independent evidence:</strong> public crash reporting and independent investigation, not company figures alone.</li>
+        <li><strong>Fair distribution of risk:</strong> extra protection for people who did not choose the risk, such as pedestrians and cyclists, and for groups the systems may see worse.</li>
+        <li><strong>Responsibility where the control is:</strong> victims paid first through insurance or a fund; final responsibility on the operator, not on the nearest human.</li>
+      </ul>
+      <p>Neither the American nor the European model achieves this alone. The US learns fast but makes the public its test subjects; Europe protects the public but pays in benefits delayed. Portugal, starting now, can choose the middle path.</p>
+
+      <blockquote class="closing">Icarus didn't fall because he flew. He fell because nobody agreed how high was too high. With autonomous vehicles, we still have time to agree.</blockquote>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="materials">
+    <h2>Materials</h2>
+    <p>Everything we used in the classroom and in our final presentation:</p>
+    <ul class="downloads">
+      <li><a href="assets/materials/final-presentation.pdf">Final presentation to the course</a> (English, 39 slides; the classroom photo was removed to protect the students' privacy)</li>
+      <li><a href="assets/materials/slides.pdf">Classroom presentation, Escola Secundária de Ermesinde</a> (Portuguese, 20 slides)</li>
+      <li><a href="assets/materials/character-sheets.pdf">Character sheets: Rita, Sr. Manuel, Agente Sousa, Carla</a> (Portuguese)</li>
+      <li><a href="data/survey.js">Anonymised survey answers</a> (16 students, coded; free text in the original Portuguese)</li>
+    </ul>
+  </section>
+
+  <!-- ===================================================================== -->
+  <section id="references" class="references">
+    <h2>References</h2>
+    <div class="written" data-author="Pedro · checked 23 Nov and 17 Dec 2026">
+      <h4>Academic</h4>
+      <ol>
+        <li>Awad, E., Dsouza, S., Kim, R., Schulz, J., Henrich, J., Shariff, A., Bonnefon, J.-F. &amp; Rahwan, I. (2018). The Moral Machine experiment. <em>Nature</em>, 563(7729), 59-64. <a href="https://doi.org/10.1038/s41586-018-0637-6">doi:10.1038/s41586-018-0637-6</a></li>
+        <li>Bainbridge, L. (1983). Ironies of automation. <em>Automatica</em>, 19(6), 775-779. <a href="https://doi.org/10.1016/0005-1098(83)90046-8">doi:10.1016/0005-1098(83)90046-8</a></li>
+        <li>Elish, M. C. (2019). Moral Crumple Zones: Cautionary Tales in Human-Robot Interaction. <em>Engaging Science, Technology, and Society</em>, 5, 40-60. <a href="https://doi.org/10.17351/ests2019.260">doi:10.17351/ests2019.260</a></li>
+        <li>Green, M. (2000). "How long does it take to stop?" Methodological analysis of driver perception-brake times. <em>Transportation Human Factors</em>, 2(3), 195-216. <a href="https://doi.org/10.1207/STHF0203_1">doi:10.1207/STHF0203_1</a></li>
+        <li>Kalra, N. &amp; Groves, D. G. (2017). <a href="https://www.rand.org/pubs/research_reports/RR2150.html">The Enemy of Good: Estimating the Cost of Waiting for Nearly Perfect Automated Vehicles</a>. RAND Corporation, RR-2150-RC.</li>
+        <li>Kalra, N. &amp; Paddock, S. M. (2016). Driving to safety: How many miles of driving would it take to demonstrate autonomous vehicle reliability? <em>Transportation Research Part A: Policy and Practice</em>, 94, 182-193. <a href="https://doi.org/10.1016/j.tra.2016.09.010">doi:10.1016/j.tra.2016.09.010</a></li>
+        <li>Koopman, P. (2024). Anatomy of a Robotaxi Crash: Lessons from the Cruise Pedestrian Dragging Mishap. SAFECOMP 2024. <a href="https://arxiv.org/abs/2402.06046">arXiv:2402.06046</a></li>
+        <li>Kusano, K. D., Scanlon, J. M., Chen, Y.-H., McMurry, T. L. et al. (2024). Comparison of Waymo rider-only crash data to human benchmarks at 7.1 million miles. <em>Traffic Injury Prevention</em>, 25(sup1). <a href="https://doi.org/10.1080/15389588.2024.2380786">doi:10.1080/15389588.2024.2380786</a></li>
+        <li>Princeton Dialogues on AI and Ethics. Case Study 7: Autonomous Vehicles. University Center for Human Values and Center for Information Technology Policy, Princeton University. <a href="https://aiethics.princeton.edu/case-studies/">aiethics.princeton.edu</a> (CC BY 4.0)</li>
+        <li>Stilgoe, J. (2018). Machine learning, social learning and the governance of self-driving cars. <em>Social Studies of Science</em>, 48(1), 25-56. <a href="https://doi.org/10.1177/0306312717741687">doi:10.1177/0306312717741687</a></li>
+        <li>Wilson, B., Hoffman, J. &amp; Morgenstern, J. (2019). Predictive Inequity in Object Detection. <a href="https://arxiv.org/abs/1902.11097">arXiv:1902.11097</a></li>
+      </ol>
+      <h4>Investigation reports and data</h4>
+      <ol>
+        <li>IIHS (2026). <a href="https://iihs.org/news/detail/waymos-driverless-cars-crash-less-often-than-people">Waymo's driverless cars crash less often than people</a>. Insurance Institute for Highway Safety, 23 July 2026 (study: "Rise of the machines: crash experiences of highly automated vehicles and human drivers").</li>
+        <li>NHTSA (2015). <a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/812115">Critical Reasons for Crashes Investigated in the National Motor Vehicle Crash Causation Survey</a>. Traffic Safety Facts Crash•Stats, DOT HS 812 115.</li>
+        <li>NHTSA (2025). <a href="https://www.nhtsa.gov/laws-regulations/standing-general-order-crash-reporting">Standing General Order 2021-01 on crash reporting</a> (Third Amended).</li>
+        <li>NTSB (2017). <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1702.pdf">Collision Between a Car Operating With Automated Vehicle Control Systems and a Tractor-Semitrailer Truck Near Williston, Florida, May 7, 2016</a>. Highway Accident Report NTSB/HAR-17/02.</li>
+        <li>NTSB (2019). <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1903.pdf">Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian, Tempe, Arizona, March 18, 2018</a>. Highway Accident Report NTSB/HAR-19/03.</li>
+        <li>Waymo (2026). <a href="https://waymo.com/safety/impact/">Safety Impact</a> (data through June 2026). Company data.</li>
+        <li>World Health Organization (2026). <a href="https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries">Road traffic injuries</a>. Fact sheet.</li>
+      </ol>
+      <h4>Legislation and policy</h4>
+      <ol>
+        <li>Ethics Commission on Automated and Connected Driving (2017). Report. Federal Ministry of Transport and Digital Infrastructure, Germany, June 2017.</li>
+        <li>European Commission (2022). <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32022R1426">Commission Implementing Regulation (EU) 2022/1426</a> of 5 August 2022 on the type-approval of the automated driving system of fully automated vehicles.</li>
+        <li>European Commission (2026). <a href="https://transport.ec.europa.eu/news-events/news/portugal-slovakia-and-norway-join-cross-border-initiative-autonomous-vehicle-testbeds-2026-09-29_en">Portugal, Slovakia and Norway join cross-border initiative on autonomous vehicle testbeds</a>. 29 September 2026.</li>
+        <li>European Union (2019). <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32019R2144">Regulation (EU) 2019/2144</a> of 27 November 2019 on type-approval requirements for motor vehicles as regards their general safety (General Safety Regulation).</li>
+        <li>European Union (2021). <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32021L2118">Directive (EU) 2021/2118</a> of 24 November 2021 amending Directive 2009/103/EC on motor insurance.</li>
+        <li>European Union (2024). <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689">Regulation (EU) 2024/1689</a> of 13 June 2024 laying down harmonised rules on artificial intelligence (AI Act).</li>
+        <li>European Union (2024). <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024L2853">Directive (EU) 2024/2853</a> of 23 October 2024 on liability for defective products.</li>
+        <li>Portugal (2026). Decreto-Lei n.º 113/2026, testing of autonomous vehicles on public roads. Reported in <a href="https://www.publico.pt/2026/06/08/enter/noticia/carros-conducao-autonoma-ja-podem-testados-portugal-2177469">Público, 8 June 2026</a>.</li>
+        <li>SAE International (2021). J3016_202104: Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles.</li>
+        <li>UN News (2026). <a href="https://news.un.org/en/story/2026/06/1167797">First global rules adopted for automated driving systems</a> (UNECE WP.29, 24 June 2026).</li>
+        <li>United Kingdom (2024). <a href="https://www.legislation.gov.uk/ukpga/2024/10/contents/enacted">Automated Vehicles Act 2024</a> (c. 10).</li>
+      </ol>
+      <h4>News and teaching resources</h4>
+      <ol>
+        <li>BBC News (2017). <a href="https://www.bbc.com/news/technology-41242884">Tesla Autopilot 'partly to blame' for crash</a>. 12 September 2017.</li>
+        <li>Electrek (2026). <a href="https://electrek.co/2026/09/04/tesla-cybercab-nhtsa-investigation-fmvss-certification/">NHTSA opens audit of Tesla Cybercab certification</a>. 4 September 2026.</li>
+        <li>Ethics Unwrapped, University of Texas at Austin. <a href="https://ethicsunwrapped.utexas.edu/case-study/a-i-accountability-whos-at-the-wheel">A.I. Accountability: Who's at the Wheel?</a> Case study.</li>
+        <li>Foley &amp; Lardner (2026). <a href="https://www.foley.com/insights/publications/2026/12/autonomous-vehicles-and-advanced-driver-assistance-systems-nhtsa-safety-regulation/">Autonomous Vehicles and Advanced Driver Assistance Systems: NHTSA Safety Regulation</a> (on the July 2026 exemption interim rule).</li>
+        <li>Marques, P. (2026). <a href="https://prp.pt/conducao-autonoma-portugal-europa/">Condução autónoma em Portugal: o que precisa saber</a>. Prevenção Rodoviária Portuguesa (source of the SAE levels figure in our classroom slides).</li>
+        <li>Tech.eu (2026). <a href="https://tech.eu/2026/04/08/verne-launches-europes-first-commercial-robotaxi-service-in-zagreb/">Verne launches Europe's first commercial robotaxi service in Zagreb</a>. 8 April 2026.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="team">
+    <h2>The team</h2>
+    <ul class="team">
+      <li><strong>Eduarda Neves</strong> (team leader): legal analysis; design and delivery of the practical activity; final presentation.</li>
+      <li><strong>Francisco Carqueija</strong>: technical analysis of the crashes.</li>
+      <li><strong>Pedro Pereira</strong>: blog design and editing.</li>
+      <li><strong>Simão Gomes</strong>: questionnaires and data analysis of the practical activity.</li>
+      <li><strong>Soraia Costa</strong>: ethics and societal impact.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Group CS2 · AI and Society 2026/2027 · Master's in Artificial Intelligence, Faculdade de Ciências da Universidade do Porto</p>
+</footer>
+
+<script src="data/survey.js?v=3"></script>
+<script src="js/charts.js?v=3"></script>
+</body>
+</html>
