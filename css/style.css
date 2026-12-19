@@ -241,3 +241,9 @@ blockquote.closing {
 /* Consecutive short paragraphs with no gap between them */
 .tight { margin: 0 0 1.1rem; }
 .tight > p { margin: 0; }
+
+/* Cover image under the title */
+.cover { margin: 2rem 0 0; }
+.cover img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+.cover figcaption { font-size: .75rem; color: var(--text-3); margin-top: .4rem; text-align: right; }
+.figure img { border-radius: 8px; }
