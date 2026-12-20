@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What Is Safe Enough? Autonomous Vehicles and the Icarus Dilemma</title>
   <meta name="description" content="Group CS2, AI and Society: three driverless-car crashes, how the US and Europe regulate them, who pays, and what 16 secondary school students in Porto think.">
-  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 
@@ -44,7 +44,7 @@
   <section id="tldr" class="tldr">
     <div>
       <p>
-        <strong>In short.</strong> Driverless cars promise to remove the human error behind most crashes, but they learn on public roads, among people who never agreed to the experiment. We studied three crashes (Tesla 2016, Uber 2018, Cruise 2023), compared how the US and Europe regulate them, and asked who pays when nobody is driving. What keeps these cars off Portuguese roads is less the technology than decisions society has yet to take, so we took the dilemma to 16 secondary school students. We found that <mark>“safe enough” cannot be one number</mark>, because it depends on who measures safety, who decides when a car is ready, and who carries the risk.
+        <strong>In short.</strong> Driverless cars promise to remove the human error behind most crashes, but they learn from our public roads, in the middle of people who never agreed to be part of the experiment. We studied three crashes (Tesla 2016, Uber 2018, Cruise 2023), compared how the US and Europe regulate autonomous cars, and asked who is affected when nobody is driving. What keeps these cars off most roads is less the technology available and more the decisions society still hasn't taken, so we presented the dilemma to 16 highschool students. We debated that <mark>“safe enough” cannot be one number</mark>, because it depends on who measures safety, who decides when a car is ready, and who carries the risk.
 
       </p>
     </div>
@@ -58,8 +58,8 @@
     </hgroup>
 
     <div>
-      <p>Road traffic kills about 1.16 million people a year (<a href="https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries">WHO</a>). In a US government survey, the last failure before a crash was the driver’s in 94% of cases (<a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/812115">NHTSA, 2015</a>), though NHTSA warns this is not the same as fault. The promise is that a car that is never tired, drunk or distracted would crash less, and could give independence to people who cannot drive. Companies see a large market; governments, a race for AI leadership.</p>
-      <p>That promise has left the lab. Driverless taxis carry paying passengers in more than ten US cities. Europe’s first commercial service started in Zagreb in 2026, still with safety operators, and Portugal has allowed supervised testing only since July 2026.</p>
+      <p>Road traffic kills about 1.16 million people a year (<a href="https://www.who.int/news-room/fact-sheets/detail/road-traffic-injuries">WHO</a>). In a US government survey, the last failure before a crash was the driver’s in 94% of cases (<a href="https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/812115">NHTSA, 2015</a>), although, NHTSA warns this is not the same as fault. The promise is that, unlike people, a car is never tired, drunk or distracted so it would crash less, and could give more independence to people who cannot drive. The companies see a market to profit and governments see a race for leadership and the safety of citizens at risk.</p>
+      <p>That experiment has left the lab and driverless taxis carry passengers in more than ten US cities. In Europe, the first commercial service started in Zagreb in 2026, with safety operators, and Portugal has allowed supervised testing only since July 2026.</p>
       <p><strong>The problem.</strong> Driverless cars learn and are tested on public roads, among people who never agreed to take part. Society has not yet settled three questions: how safe is “safe enough”, who decides when a car is ready, and who is responsible when it hurts someone. This is our version of the Icarus Dilemma: is the technology flying faster than our ability to govern it?</p>
       <p><strong>How this post follows the problem.</strong> We start with how the technology works and where it broke in three real crashes, then look at what those crashes revealed and how courts, regulators and ethicists responded. This showed us that the main obstacle in Portugal is decisions still to be taken, which depend on public understanding, so we took them to a secondary school. We end with what “safe enough” means to us.</p>
 
@@ -587,10 +587,35 @@
   <p>Group CS2 · AI and Society 2026/2027 · Master’s in Artificial Intelligence, Faculdade de Ciências da Universidade do Porto</p>
 </footer>
 
+<!-- On very large screens a car drives down a winding road beside the article (js/side-road.js draws the road) -->
+<div class="side-road" aria-hidden="true">
+  <svg class="sr-map" width="80" height="0">
+    <defs>
+      <clipPath id="sr-driven"><rect class="sr-clip" x="0" y="0" width="200" height="0"/></clipPath>
+      <pattern id="sr-check" width="8" height="8" patternUnits="userSpaceOnUse"><rect class="sq" width="4" height="4"/><rect class="sq" x="4" y="4" width="4" height="4"/></pattern>
+    </defs>
+    <path class="sr-asphalt"/>
+    <path class="sr-lane"/>
+    <path class="sr-trail" clip-path="url(#sr-driven)"/>
+    <rect class="sr-start"/>
+    <rect class="sr-finish" fill="url(#sr-check)"/>
+  </svg>
+  <svg class="sr-car" viewBox="0 0 20 36" width="20" height="36">
+    <rect class="tyre" x=".6" y="6" width="3" height="7" rx="1"/><rect class="tyre" x="16.4" y="6" width="3" height="7" rx="1"/>
+    <rect class="tyre" x=".6" y="24" width="3" height="7" rx="1"/><rect class="tyre" x="16.4" y="24" width="3" height="7" rx="1"/>
+    <rect class="body" x="2.5" y="1" width="15" height="34" rx="5"/>
+    <path class="glass" d="M5 10.5H15L13.8 14.5H6.2ZM6 26H14L15 29.5H5Z"/>
+    <circle class="sensor" cx="10" cy="20" r="2.4"/>
+    <rect class="light" x="4.2" y="1.4" width="3" height="1.6" rx=".6"/><rect class="light" x="12.8" y="1.4" width="3" height="1.6" rx=".6"/>
+    <rect class="tail" x="4.2" y="33.2" width="3" height="1.4" rx=".5"/><rect class="tail" x="12.8" y="33.2" width="3" height="1.4" rx=".5"/>
+  </svg>
+</div>
+
 <script src="data/survey.js?v=5"></script>
 <script src="js/charts.js?v=6"></script>
 <script src="js/toc.js?v=5"></script>
 <script src="js/brake-game.js?v=3"></script>
 <script src="js/characters.js?v=1"></script>
+<script src="js/side-road.js?v=1"></script>
 </body>
 </html>

@@ -334,6 +334,33 @@ kbd {
   .toc a[aria-current] { color: var(--ink); font-weight: 600; border-left-color: var(--amber); }
 }
 
+/* ---------- Side road (very large screens) ---------- */
+/* A third column on the right holds a winding road; the car drives down it as the reader scrolls
+   (js/side-road.js). Greys for the road, amber for the car and the stretch already driven. */
+.side-road { display: none; }
+@media (min-width: 85rem) {
+  body {
+    grid-template-columns: 12rem var(--wide) 5rem;
+    grid-template-areas: "toc hero road" "toc main road" ". footer road";
+  }
+  .side-road { display: block; grid-area: road; position: relative; pointer-events: none; }
+}
+.side-road:not(.ready) .sr-car { display: none; }   /* without JavaScript there is no road to drive on */
+.sr-map { position: absolute; top: 0; left: 0; overflow: visible; }
+.sr-asphalt { fill: none; stroke: var(--rule); stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+.sr-lane { fill: none; stroke: var(--grey); stroke-width: 1.5; stroke-dasharray: 9 11; }
+.sr-trail { fill: none; stroke: var(--amber); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.sr-start { fill: var(--grey); }
+.side-road .sq { fill: var(--ink-2); }
+.sr-car {
+  position: fixed; left: 0; top: 0; z-index: 5; transform-origin: 10px 18px; will-change: transform;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / .5));
+}
+.sr-car .body { fill: var(--amber); }
+.sr-car .glass { fill: var(--paper); opacity: .8; }
+.sr-car .sensor, .sr-car .tyre, .sr-car .tail { fill: var(--paper); }
+.sr-car .light { fill: var(--ink); }
+
 @media (max-width: 640px) {
   body { font-size: 19px; }
   h2 { font-size: 1.75rem; }
@@ -347,7 +374,7 @@ kbd {
   body { font-weight: 400; }
   .sample-banner { display: none; }
   .figure, .chart, .table-wrap, .stats, .chars { width: auto; margin-inline: 0; }
-  .brake-game { display: none !important; }
+  .brake-game, .side-road { display: none !important; }
   .chars.js .char-inner, .chars.js .face { transform: none !important; }
   .chars.js .face { grid-area: auto; backface-visibility: visible; -webkit-backface-visibility: visible; }
   .chars .flip { display: none !important; }
