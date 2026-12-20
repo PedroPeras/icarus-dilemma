@@ -3,7 +3,8 @@
   No libraries, works by double-clicking index.html (no server needed).
 
   Chart types (set with data-chart on a <div class="chart">):
-    prepost  horizontal bars, Before vs After, share of students per answer.
+    prepost  horizontal bars, Before (grey) vs After (amber, the highlighted series),
+             share of students per answer.
              Uses only students with a valid before AND after form (paired).
     single   horizontal bars, one series (questions asked only at the end)
   Questions listed in SURVEY.MULTI allow several answers: bars show the share of
@@ -78,6 +79,9 @@
     };
   }
 
+  const MIN_W = 640;
+  const chartWidth = container => Math.max(MIN_W, Math.round(container.clientWidth));
+
   function drawBars(container, title, series, multi) {
     // series: [{name, color, data:[{label,count,n,pct}]}]
     container.innerHTML = "";
@@ -99,7 +103,11 @@
     const cats = series[0].data.map(d => d.label);
     const barH = 14, gap = 2, rowPad = 14;
     const rowH = series.length * barH + (series.length - 1) * gap + rowPad;
-    const labelW = 230, valueW = 44, W = 640, plotW = W - labelW - valueW;
+    // Draw at the container's real width so text keeps its size on wide screens;
+    // below MIN_W the chart is drawn at MIN_W and scaled down, as before.
+    const W = chartWidth(container);
+    container.dataset.w = W;
+    const labelW = 230, valueW = 44, plotW = W - labelW - valueW;
     const H = cats.length * rowH + 22;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": title });
     container.appendChild(svg);
@@ -147,11 +155,11 @@
       if (!S.OPTIONS[q]) { c.textContent = `Unknown question "${q}"`; return; }
       if (c.dataset.chart === "prepost") {
         drawBars(c, S.QUESTIONS[q], [
-          { name: "Before", color: css("--series-1"), data: distribution("pre", q, paired) },
-          { name: "After",  color: css("--series-2"), data: distribution("post", q, paired) }
+          { name: "Before", color: css("--grey"), data: distribution("pre", q, paired) },
+          { name: "After",  color: css("--amber"), data: distribution("post", q, paired) }
         ], isMulti(q));
       } else {
-        drawBars(c, S.QUESTIONS[q], [{ name: "Students", color: css("--series-1"), data: distribution("post", q) }], isMulti(q));
+        drawBars(c, S.QUESTIONS[q], [{ name: "Students", color: css("--ink-2"), data: distribution("post", q) }], isMulti(q));
       }
     });
   }
@@ -218,6 +226,14 @@
   render();
   stats();
   quotes();
-  // redraw when the reader switches light/dark mode, so bar colors follow
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", render);
+  // redraw when the window is resized enough to change a chart's width
+  // (only then, so an open "Show as table" is not closed by every small resize)
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      const changed = [...document.querySelectorAll(".chart")].some(c => String(chartWidth(c)) !== c.dataset.w);
+      if (changed) render();
+    }, 150);
+  });
 })();

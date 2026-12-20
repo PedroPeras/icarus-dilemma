@@ -11,9 +11,13 @@ Authors: Eduarda Neves, Francisco Carqueija, Pedro Pereira, Simão Gomes, Soraia
 | `index.html` | The article |
 | `css/style.css` | Look and feel |
 | `js/charts.js` | Draws the survey charts and quotes from `data/survey.js` (no libraries) |
+| `js/toc.js` | Highlights the current section in the side menu shown on large screens |
+| `js/characters.js` | Flips the four character cards (Rita, Sr. Manuel, Agente Sousa, Carla) when tapped |
+| `js/brake-game.js` | The "Can you brake in time?" game, adapted from the [full-page version](https://simao-g.github.io/can-you-brake/) |
 | `data/survey.js` | Anonymised answers of the 16 students, coded in English; free text in the original Portuguese |
 | `assets/materials/` | Final presentation (classroom photo removed), classroom slides, character sheets |
 | `assets/images/` | Images used in the article |
+| `assets/fonts/` | Newsreader (text and headings) and IBM Plex Sans (labels, captions, menu), served with the site; both under the SIL Open Font License (`OFL-*.txt`) |
 
 The site is plain HTML, CSS and JavaScript with no build step. It is published with GitHub Pages from the `main` branch, root folder.
 
@@ -25,5 +29,5 @@ The site is plain HTML, CSS and JavaScript with no build step. It is published w
 
 ## Editing
 
-After changing `css/style.css`, `js/charts.js` or `data/survey.js`, raise the `?v=` number on their links at the top and bottom of `index.html`, so browsers load the new version instead of a cached one.
+After changing `css/style.css`, `js/charts.js`, `js/toc.js`, `js/characters.js`, `js/brake-game.js` or `data/survey.js`, raise the `?v=` number on their links at the top and bottom of `index.html`, so browsers load the new version instead of a cached one.
 

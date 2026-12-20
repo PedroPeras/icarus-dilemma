@@ -34,11 +34,11 @@ window.SURVEY = {
     heard:   { yes: "Yes", no: "No" },                                       // Sim / Não
     ride:    { never: "Never", unlikely: "Unlikely", maybe: "Maybe",         // Nunca / Dificilmente / Talvez
                probably: "Probably yes" },                                   // Provavelmente sim
-    safety:  { safer: "Safer", same: "Equally safe", less: "Less safe", dk: "Don't know" },
+    safety:  { safer: "Safer", same: "Equally safe", less: "Less safe", dk: "Don’t know" },
     allowed: { certified: "Yes, after strict certification and clear liability rules", // Sim, mas apenas após certificação rigorosa…
-               no: "No", dk: "Don't know" },
+               no: "No", dk: "Don’t know" },
     liable:  { company: "Manufacturer or operator", engineers: "Engineers who programmed it",
-               state: "Regulator / State that authorised it", passenger: "Occupant / passenger", dk: "Don't know" },
+               state: "Regulator / State that authorised it", passenger: "Occupant / passenger", dk: "Don’t know" },
     changed: { alot: "Yes, a lot", little: "A little", no: "No, not at all" },
     case:    { rita: "Rita (blind, guide dog)", manuel: "Sr. Manuel (taxi driver)", carla: "Carla (cyclist, nurse)",
                uber: "Uber crash, Arizona 2018", emergency: "Ambulances and emergency vehicles", liability: "Who is to blame in a crash" }
