@@ -89,7 +89,7 @@
     <div>
       <p>These questions are hard to answer,so we started by showing how the car decides, because each crash we studied told about a specific part of that process.</p>
       <h3>See, think, act</h3>
-      <p>An autonomous vehicle repeats a loop lots of times per second. It <strong>sees</strong> with cameras, radar and LiDAR, combined because each fails in different conditions, while neural networks classify every object. It <strong>thinks</strong>, predicting where each object will go and planning a path with a “rulebook”: ranked preferences such as “do not hit anyone” above “do not cross a solid line”. It <strong>acts</strong> by steering and braking, with safety layers such as emergency braking and a “minimal risk” stop. The figure shows where each crash broke the loop.</p>
+      <p>An autonomous vehicle repeats a loop lots of times per second. It <strong>sees</strong> with cameras, radar and LiDAR, combined because each one fails in different conditions others don't or not as much, while neural networks classify every object. It <strong>thinks</strong>, predicting where each object will go and path planning with a “rulebook”: ranked preferences like “do not hit anyone” above “do not cross a solid line”. It <strong>acts</strong> by steering and braking, with different safety layers such as emergency braking and a “minimal risk” stop. The figure shows where each crash "broke" the functioning loop.</p>
 
       <figure class="figure">
         <img src="assets/images/see-think-act.webp?v=3" alt="See, think, act: the loop an autonomous vehicle repeats many times per second, and where each crash failed. SEE: cameras, radar and LiDAR; detect and classify; track each object. Failures: Tesla 2016, not designed to detect crossing traffic; Uber 2018, pedestrian never classified as a pedestrian. THINK: predict each path; plan with the rulebook; decide to brake or steer. Failures: Uber 2018, path history reset at every reclassification; Cruise 2023, did not foresee the hit-and-run collision. ACT: steer, accelerate, brake; emergency braking; minimal risk manoeuvre. Failures: Uber 2018, 1 s braking delay and Volvo emergency braking switched off; Cruise 2023, the 'safe' pull-over dragged the victim 20 ft. Human supervisor (Tesla driver, Uber safety operator): expected to catch everything, distracted in both cases." width="1280" height="720" loading="lazy">
@@ -105,13 +105,13 @@
       <p>At Level 2 the weak point is the human, who must stay alert while doing almost nothing. At Level 4 it is the long tail of situations the system was never designed or trained for.</p>
 
       <h3>Data and the long tail</h3>
-      <p>Perception models learn from recorded driving, so rare situations are under-represented. Uber’s design “did not include consideration for jaywalking pedestrians” (NTSB, 2019), and Elaine Herzberg, <em>pushing</em> a bicycle, fell between categories (<a href="https://ethicsunwrapped.utexas.edu/case-study/a-i-accountability-whos-at-the-wheel">Ethics Unwrapped</a>). Research also found academic models less accurate for pedestrians with darker skin (<a href="https://arxiv.org/abs/1902.11097">Wilson et al., 2019</a>), so the people under-represented in the data are the ones the car sees worst.</p>
+      <p>Perception models learn from driving videos, so rare situations are under-represented data. Uber’s design “did not include consideration for jaywalking pedestrians” (NTSB, 2019), and Elaine Herzberg, walking with a bicycle in hand, fell between categories (<a href="https://ethicsunwrapped.utexas.edu/case-study/a-i-accountability-whos-at-the-wheel">Ethics Unwrapped</a>). Research also found academic models less accurate for pedestrians with darker skin tones (<a href="https://arxiv.org/abs/1902.11097">Wilson et al., 2019</a>), so the people under-represented in the data are the ones the car has more trouble seeing.</p>
 
       <h3>Safeguards</h3>
-      <p>The car only drives where and when it was validated (its <em>operational design domain</em>). Testing relies on human backups and “black box” data recorders. Over-the-air updates can fix the whole fleet at once, or spread a new bug. In the EU, the AI Act adds requirements for high-risk AI, including human oversight designed against automation bias (Arts. 9–15).</p>
+      <p>The car only drives where and when it was validated (its <em>operational design domain</em>). Testing relies on human fallback options and “black box” data recorders. Over-the-air updates can fix the whole fleet at once, but it can also worsen the whole fleet at once. Here, in the EU, the AI Act adds requirements for high-risk classified AI, including human oversight designed against "automation bias" (Arts. 9–15).</p>
 
       <h3>How do you measure safety?</h3>
-      <p>Fatal crashes are rare per mile driven, so proving a car safer than humans would take hundreds of millions of miles (<a href="https://doi.org/10.1016/j.tra.2016.09.010">Kalra &amp; Paddock, 2016</a>). Companies therefore add simulation and compare crash rates with human benchmarks. As we show next, the result depends on who measures.</p>
+      <p>Crashes resulting in deaths are rare per mile driven, so building a car safer than humans would take hundreds of millions of miles (<a href="https://doi.org/10.1016/j.tra.2016.09.010">Kalra &amp; Paddock, 2016</a>). Companies therefore add simulation and compare crash rates with human benchmarks. As we show next, the result is going to depend on who measures that.</p>
     </div>
   </section>
 
@@ -124,16 +124,16 @@
 
     <div>
       <h3>The promised benefit</h3>
-      <p>Waymo reports that, through June 2026, its cars drove 271 million miles with no human driver and had <strong>82% fewer injury crashes</strong> and <strong>95% fewer serious-injury crashes</strong> than human drivers on the same roads (<a href="https://waymo.com/safety/impact/">Waymo Safety Impact</a>; an earlier version of the analysis was peer-reviewed, <a href="https://doi.org/10.1080/15389588.2024.2380786">Kusano et al., 2024</a>). An independent study by the Insurance Institute for Highway Safety found <strong>68% fewer</strong> police-reportable crashes (<a href="https://iihs.org/news/detail/waymos-driverless-cars-crash-less-often-than-people">IIHS, 2026</a>).</p>
+      <p>Waymo reports that, through June 2026, its cars drove 271 million miles without a human driver and had <strong>82% fewer injury crashes</strong> and <strong>95% less serious-injury crashes</strong> than human drivers on the same roads (<a href="https://waymo.com/safety/impact/">Waymo Safety Impact</a>; an earlier version of the analysis was peer-reviewed, <a href="https://doi.org/10.1080/15389588.2024.2380786">Kusano et al., 2024</a>). An independent study by the Insurance Institute for Highway Safety found <strong>68% fewer</strong> police-reportable crashes (<a href="https://iihs.org/news/detail/waymos-driverless-cars-crash-less-often-than-people">IIHS, 2026</a>).</p>
       <div class="tight">
         <p>Three cautions apply.</p>
-        <p>Waymo’s figures are compared against an estimated human benchmark and exclude motorways.</p>
+        <p>Waymo’s results are compared against an estimated human benchmark and exclude motorways.</p>
         <p>The IIHS study relied on Waymo’s own mileage and warns that many human crashes are never reported.</p>
-        <p>Both describe one company’s Level 4 robotaxis, not every system sold as “self-driving”.</p>
-        <p>The crashes below show what happens in the gaps.</p>
+        <p>Both describe this company’s Level 4 robotaxis, not every “self-driving” system.</p>
+        <p>The crashes below show what happens in the gaps between what the car was trained to do and what happens in real-life conditions.</p>
       </div>
 
-      <h3>When things go wrong: three crashes</h3>
+      <h3>Things going sideways: three crashes</h3>
       <figure class="figure">
         <img src="assets/images/crash-timeline.webp?v=4" alt="Timeline of the three crashes, with what failed and what happened after. May 2016, Tesla Autopilot, Williston, Florida, Level 2, driver killed. What failed: not built to see crossing traffic; driver over-trusted the system. What happened after: no recall; NTSB blamed over-reliance. March 2018, Uber test car, Tempe, Arizona, Level 4 test, pedestrian killed. What failed: never classified her as a pedestrian; emergency braking switched off; safety operator on her phone. What happened after: operator pleaded guilty; Uber not charged. October 2023, Cruise robotaxi, San Francisco, Level 4 with no one inside, pedestrian seriously injured. What failed: did not foresee the collision; pull-over dragged her 20 ft; dragging left out of first reports. What happened after: permits suspended; GM shut down Cruise robotaxis." width="1280" height="720" loading="lazy">
         <figcaption>Sources: NTSB (2017, 2019), Koopman (2024), and the legal outcomes described below.</figcaption>
@@ -158,9 +158,9 @@
 
       <h3>What the three cases have in common</h3>
       <ul>
-        <li><strong>Situations outside the design:</strong> a truck turning across a highway and a person crossing outside a crosswalk are everyday events, yet the systems were not designed or tested for any of the three situations.</li>
-        <li><strong>The human as last line of defence:</strong> a supervising human was expected to catch every failure, a role people are known to perform badly (Bainbridge, 1983).</li>
-        <li><strong>Choices made for convenience:</strong> Autopilot allowed on any road, emergency braking switched off, a pull-over started automatically. <mark>Each was a design decision, not a random fault.</mark></li>
+        <li><strong>Situations outside the design:</strong> a truck turning across a highway and a person crossing outside a crosswalk are everyday events, however, systems were not designed or tested for any of the three situations.</li>
+        <li><strong>The human as last line of defence:</strong> a supervising human is expected to catch every failure, a role people tend to perform very badly at (Bainbridge, 1983).</li>
+        <li><strong>Choices made for convenience:</strong> Autopilot allowed on any road, emergency braking switched off, a pull-over started automatically. <mark>These were design decisions and not random faults.</mark></li>
       </ul>
     </div>
 
@@ -169,7 +169,7 @@
       <figure class="figure">
         <img src="assets/images/who-gains.webp?v=4" alt="Two columns. Who gains: companies (real-world driving data and a new market); passengers (cheaper, possibly safer rides); people who cannot drive (older, blind or disabled people gain independence). Who carries the risk: pedestrians and cyclists (share the road with test cars without being asked); other drivers (also part of an experiment they did not join); taxi, bus and truck drivers (their jobs carry the economic cost). The three crash victims: Joshua Brown, Tesla driver, chose the risk; Elaine Herzberg, pedestrian, did not choose; the San Francisco pedestrian did not choose." width="1280" height="720" loading="lazy">
       </figure>
-      <p>Two of the three victims never chose the risk, so being safe enough for the people who ride in these cars is not the same as being fair to everyone else on the road. Stilgoe (2018) calls this “social learning”: society learns how safe the technology is by being exposed to it. Inclusion has conditions too. A blind passenger must find the right car and step out onto a safe pavement. And every attempt to hide information, as Cruise did, damages trust in the whole technology.</p>
+      <p>Two of the three victims never chose or even were aware of the risk, so being safe enough for the people who ride in the cars is not the same as being fair to everyone on the road. Stilgoe (2018) calls this “social learning”: society learns how safe the technology is by being exposed to it. Inclusion also has conditions: a blind passenger must find the right car and step out onto a safe pavement, and every attempt to hide information, like Cruise did, damages trust in the whole technology.</p>
     </div>
   </section>
 
